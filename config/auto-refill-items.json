@@ -1,0 +1,28 @@
+{
+  // Objets réapprovisionnés depuis le stockage comme les Fioles de sang (1000) et les Balles de vif-argent (900).
+  // "name" = nom anglais du jeu : l'outil le compare au jeu pour attraper un ID erroné.
+  // Every possible value / toutes les valeurs possibles : README.txt (this folder / ce dossier).
+  // Sans ce fichier, l'outil prend cette même liste, intégrée à l'exécutable ; une clé inconnue est refusée.
+  // État dans ton jeu : list.cmd (bb-auto-refill list).
+  "items": [
+    { "id": 1100, "name": "Antidote" },
+    { "id": 1101, "name": "Sedative" },
+    { "id": 1110, "name": "Beast Blood Pellet" },
+    { "id": 1120, "name": "Blue Elixir" },
+    { "id": 1200, "name": "Molotov Cocktail" },
+    { "id": 1201, "name": "Delayed Molotov" },
+    { "id": 1210, "name": "Poison Knife" },
+    { "id": 1220, "name": "Oil Urn" },
+    { "id": 1230, "name": "Pebble" },
+    { "id": 1240, "name": "Throwing Knife" },
+    { "id": 1250, "name": "Rope Molotov Cocktail" },
+    { "id": 1251, "name": "Delayed Rope Molotov" },
+    { "id": 1260, "name": "Pungent Blood Cocktail" },
+    { "id": 1270, "name": "Numbing Mist" },
+    { "id": 1300, "name": "Fire Paper" },
+    { "id": 1320, "name": "Bolt Paper" },
+    { "id": 1330, "name": "Bone Marrow Ash" },
+    { "id": 2030, "name": "Lead Elixir" },
+    { "id": 2090, "name": "Shaman Bone Blade" }
+  ]
+}
