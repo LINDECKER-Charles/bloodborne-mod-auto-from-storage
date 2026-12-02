@@ -86,7 +86,7 @@ Ordre conseillé ; `cover.png` en image principale (vignette des listes, recadr�
 2. `banner.png` — titre et promesse.
 3. `how-it-works.png` — les trois moments de recharge.
 4. `items.png` — les 19 objets par défaut et leur maximum transportable.
-5. `install.png` — installation en trois étapes.
+5. `install.png` — les deux façons d'installer : prêt à l'emploi, outil.
 
 Emplacements à compléter avec **tes propres captures en jeu** (rien n'est simulé ici) : inventaire avant/après un
 repos à la lanterne (ex. Papier de feu 2 → 10), page « Mods & patches » de bbport avec `AutoRefillFromStorage` actif,
