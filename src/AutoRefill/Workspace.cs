@@ -30,11 +30,11 @@ internal sealed class Workspace
     /// was removed).
     /// </summary>
     internal static Workspace Locate(string currentDirectory, string toolDirectory) =>
-        new(FindUpwards(currentDirectory) ?? FindUpwards(toolDirectory) ?? Normalize(toolDirectory));
+        new(FindUpwards(currentDirectory) ?? FindUpwards(toolDirectory) ?? FolderPath.Normalize(toolDirectory));
 
     private static string? FindUpwards(string start)
     {
-        for (var dir = new DirectoryInfo(Normalize(start)); dir is not null; dir = dir.Parent)
+        for (var dir = new DirectoryInfo(FolderPath.Normalize(start)); dir is not null; dir = dir.Parent)
         {
             if (File.Exists(Path.Combine(dir.FullName, Marker)))
             {
@@ -44,6 +44,4 @@ internal sealed class Workspace
 
         return null;
     }
-
-    private static string Normalize(string directory) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
 }
