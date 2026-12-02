@@ -1,0 +1,108 @@
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/main/docs/images/banner.png[/img][/center]
+
+[size=5][b]Stop running back to storage between two bosses.[/b][/size]
+
+Your chosen consumables — Fire Paper, Beast Blood Pellets, Throwing Knives, Molotovs… — now [b]refill from storage exactly like Blood Vials and Quicksilver Bullets[/b] already do. For [b]bbport[/b] and [b]shadPS4[/b], Bloodborne PS4 patch 1.09.
+
+[list]
+[*][b]Rest at a lamp, die, or travel to the Hunter's Dream[/b]: the game's own refill now covers your items. Confirmed in game.
+[*][b]19 consumables by default[/b], fully configurable.
+[*][b]No game files shipped[/b]: the download is a small tool that builds the mod from [i]your own[/i] dump, on your machine, and checks that nothing else changed.
+[/list]
+
+[line]
+
+[size=4][b]How it works[/b][/size]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/main/docs/images/how-it-works.png[/img][/center]
+
+The game's item table has a flag, [b]isAutoReplenish[/b] ("refill automatically"). In the original game, only Quicksilver Bullets and Blood Vials have it. The mod sets it on the items you choose, so they use the very same refill as vials, at the same moments: back up to the amount you can carry, taken from storage.
+
+Every build is verified by a byte-by-byte comparison with your game's file: only the refill flags differ.
+
+[line]
+
+[size=4][b]Default items[/b][/size]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/main/docs/images/items.png[/img][/center]
+
+Antidote, Sedative, Beast Blood Pellet, Blue Elixir, Molotov Cocktail, Delayed Molotov, Poison Knife, Oil Urn, Pebble, Throwing Knife, Rope Molotov Cocktail, Delayed Rope Molotov, Pungent Blood Cocktail, Numbing Mist, Fire Paper, Bolt Paper, Bone Marrow Ash, Lead Elixir, Shaman Bone Blade.
+
+Edit [b]config\auto-refill-items.json[/b] to choose your own, then install again. [b]config\README.txt[/b] lists every possible value: each key, and the 69 items the mod accepts, with the defaults marked. Without the file, the tool uses the defaults. Items that cannot go to storage, or that you carry one at a time, are refused.
+
+[line]
+
+[size=4][b]Requirements[/b][/size]
+
+[list]
+[*]Your own dump of Bloodborne (CUSA03173, the folder holding [b]eboot.bin[/b] and [b]dvdroot_ps4[/b]). Patch 1.09 recommended.
+[*][b]bbport[/b] or [b]shadPS4[/b].
+[*]Windows 10/11 x64. Nothing else: the tool is self-contained, no .NET install needed.
+[/list]
+
+[size=4][b]Installation[/b][/size]
+
+[center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/main/docs/images/install.png[/img][/center]
+
+[list=1]
+[*]Download the main file and extract it anywhere — [b]not[/b] into bbport's mods folder.
+[*][b]bbport[/b]: drop your bbport folder (the one holding Bloodborne.exe) onto [b]install-bbport.cmd[/b].
+[b]shadPS4[/b]: drop the game folder shadPS4 runs (the one holding eboot.bin) onto [b]install-shadps4.cmd[/b].
+[*]Restart the game. bbport enables the new mod folder by itself ("Mods & patches").
+[/list]
+
+Prefer double-clicking? Copy [b]local.settings.example.json[/b] to [b]local.settings.json[/b] and fill in your folders. For bbport, the game folder is read from its launcher when not set.
+
+[b]Uninstall[/b]: same with [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b]. Only the files the tool created (checked by hash) are removed; your game is back to its original behaviour.
+
+[line]
+
+[size=4][b]Compatibility[/b][/size]
+
+[list]
+[*][b]Other param mods[/b] (anything replacing gameparam.parambnd.dcx): the last one loaded wins. To keep both, build this mod on top of the other one's file with [b]--base[/b] and load it after (see the GitHub page). The tool warns you when it finds one.
+[*][b]bbport FOV[/b]: if bbport.ini sets a fov other than 43, that FOV is ignored while the mod is active (the tool warns you).
+[*][b]Seamless co-op (BBSC)[/b]: compatible — it replaces event files, not the params.
+[*][b]shadPS4 and bbport sharing one game folder[/b]: a shadPS4 install is also active in bbport.
+[/list]
+
+[size=4][b]FAQ[/b][/size]
+
+[b]Is it safe to play online?[/b]
+Only local game files change; nothing is sent to the server and the executable is not patched (bbport disables executable patches online, not file mods). Play at your own risk, as with any mod.
+
+[b]Does it touch my save?[/b]
+No. The mod only changes a game data file; uninstalling it restores the original behaviour.
+
+[b]Why a tool instead of ready-made files?[/b]
+The mod's file is the game's own param archive: sharing them would mean redistributing FromSoftware's data. The tool builds them from your copy instead, which also keeps it compatible with your exact game version.
+
+[b]Windows warns about an unknown publisher.[/b]
+The executable is not code-signed. It is built from the public source code by GitHub Actions, and it never connects to the internet.
+
+[b]The console text is in French.[/b]
+Yes, for now. Lines starting with "Erreur" say what is missing — usually a folder.
+
+[line]
+
+[size=4][b]Source code and credits[/b][/size]
+
+Source code, full documentation and issue tracker: [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage]github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage[/url] (MIT license).
+
+Thanks to the FromSoftware modding community, whose tools and documentation (Smithbox, WitchyBND, DarkScript3, Paramdex) map these formats.
+
+Images: game screenshots, menu icons and item illustrations © FromSoftware / Sony Interactive Entertainment, via [url=https://www.bloodborne-wiki.com]bloodborne-wiki.com[/url].
+
+Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne is a trademark of Sony Interactive Entertainment. The files the tool generates contain FromSoftware data: please do not re-upload them.
+
+[line]
+
+[spoiler]
+[size=4][b]Français[/b][/size]
+
+Les consommables choisis (Papier de feu, Granulés de sang de monstre, Poignards à lancer…) se rechargent depuis le stockage comme les Fioles de sang et les Balles de vif-argent : à la lanterne, à la mort, en voyageant vers le Rêve du chasseur.
+
+[b]Installation[/b] : extraire l'archive n'importe où (pas dans le dossier mods de bbport), puis glisser le dossier bbport sur install-bbport.cmd, ou le dossier du jeu lancé par shadPS4 sur install-shadps4.cmd. Relancer le jeu. Désinstallation : uninstall-bbport.cmd ou uninstall-shadps4.cmd.
+
+Aucun fichier du jeu n'est distribué : l'outil génère le mod depuis ta propre copie du jeu. Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
+[/spoiler]

@@ -1,0 +1,1 @@
+bb-auto-refill for Windows x64, self-contained (no .NET install needed). Extract anywhere (not into a mods folder), then drop your bbport folder onto install-bbport.cmd, or the game folder shadPS4 runs onto install-shadps4.cmd. Builds the mod from your own dump; contains no game files. Console messages are in French.
