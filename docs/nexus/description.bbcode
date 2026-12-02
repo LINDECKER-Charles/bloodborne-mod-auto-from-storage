@@ -53,7 +53,16 @@ Edit [b]config\auto-refill-items.json[/b] to choose your own, then install again
 
 Prefer double-clicking? Copy [b]local.settings.example.json[/b] to [b]local.settings.json[/b] and fill in your folders. For bbport, the game folder is read from its launcher when not set.
 
-[b]Uninstall[/b]: same with [b]uninstall-bbport.cmd[/b] or [b]uninstall-shadps4.cmd[/b]. Only the files the tool created (checked by hash) are removed; your game is back to its original behaviour.
+[size=4][b]Uninstall[/b][/size]
+
+[list=1]
+[*]Drop the same folder as for the install onto the matching script, in the folder you extracted:
+[b]bbport[/b]: your bbport folder onto [b]uninstall-bbport.cmd[/b] — it deletes mods\AutoRefillFromStorage.
+[b]shadPS4[/b]: the game folder onto [b]uninstall-shadps4.cmd[/b] — it removes the mod's files from the game's "-mods" folder.
+[*]Restart the game: only Blood Vials and Quicksilver Bullets refill again.
+[/list]
+
+The tool removes only what it created (checked by hash), and stops without deleting anything if a file is not its own (replaced by another mod since, for instance). Your saves are untouched. If shadPS4 and bbport share one game folder, a mod installed for shadPS4 is also active in bbport: remove it with [b]uninstall-shadps4.cmd[/b].
 
 [line]
 
@@ -102,7 +111,9 @@ Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony 
 
 Les consommables choisis (Papier de feu, Granulés de sang de monstre, Poignards à lancer…) se rechargent depuis le stockage comme les Fioles de sang et les Balles de vif-argent : à la lanterne, à la mort, en voyageant vers le Rêve du chasseur.
 
-[b]Installation[/b] : extraire l'archive n'importe où (pas dans le dossier mods de bbport), puis glisser le dossier bbport sur install-bbport.cmd, ou le dossier du jeu lancé par shadPS4 sur install-shadps4.cmd. Relancer le jeu. Désinstallation : uninstall-bbport.cmd ou uninstall-shadps4.cmd.
+[b]Installation[/b] : extraire l'archive n'importe où (pas dans le dossier mods de bbport), puis glisser le dossier bbport sur install-bbport.cmd, ou le dossier du jeu lancé par shadPS4 sur install-shadps4.cmd. Relancer le jeu.
+
+[b]Désinstallation[/b] : glisser le même dossier sur uninstall-bbport.cmd ou uninstall-shadps4.cmd, puis relancer le jeu. Seuls les fichiers posés par l'outil sont retirés, et tes sauvegardes ne sont pas touchées.
 
 Aucun fichier du jeu n'est distribué : l'outil génère le mod depuis ta propre copie du jeu. Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
 [/spoiler]
