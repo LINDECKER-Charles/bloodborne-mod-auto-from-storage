@@ -77,7 +77,8 @@ bbport, the game folder is read from its launcher (`%APPDATA%\bbport-launcher\se
 set.
 
 > The console messages are in French. Windows may warn about an unknown publisher: the executable is not code-signed.
-> It is built from this repository by GitHub Actions, and it never connects to the internet.
+> It is built from this repository by GitHub Actions, and it never connects to the internet. To check that a download is
+> that build: [Verify a release](../SECURITY.md#verify-a-release).
 
 To uninstall, do the same with `uninstall-bbport.cmd` or `uninstall-shadps4.cmd`: only files the tool created (checked
 by hash) are removed, and the game returns to its original behaviour.

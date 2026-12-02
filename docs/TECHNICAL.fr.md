@@ -81,7 +81,8 @@ double-clic, copier `local.settings.example.json` en `local.settings.json` et y 
 le dossier du jeu est repris du launcher (`%APPDATA%\bbport-launcher\settings.json`) si `gameDir` est absent.
 
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
-> Actions et ne se connecte jamais à internet.
+> Actions et ne se connecte jamais à internet. Pour vérifier qu'un téléchargement est bien ce build :
+> [Verify a release](../SECURITY.md#verify-a-release) (en anglais).
 
 Pour désinstaller : pareil avec `uninstall-bbport.cmd` ou `uninstall-shadps4.cmd`. Seuls les fichiers posés par
 l'outil (vérifiés par hash) sont retirés, et le jeu retrouve son comportement d'origine.

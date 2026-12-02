@@ -10,6 +10,7 @@ the default list.
   machine from their own dump.
 - Tests that need the game read it from `BB_GAME_DIR` or `local.settings.json` and are skipped without it, so CI
   never needs game files.
+- **Security issues are reported privately**, never in a public issue: see [SECURITY.md](SECURITY.md).
 
 ## Build and test
 
@@ -34,5 +35,6 @@ scope of the code they test; CI and build files take none.
 
 1. Set `<Version>` in `Directory.Build.props` and add its section to `CHANGELOG.md`.
 2. Tag `v<version>` on `main` and push the tag: the `Release` workflow tests, packages
-   (`release/package.ps1`) and publishes the GitHub release with the zip and its SHA-256.
+   (`release/package.ps1`) and publishes the GitHub release with the zip, its SHA-256 and a signed build provenance
+   attestation ([SECURITY.md](SECURITY.md#verify-a-release)).
 3. Upload the same zip to Nexus Mods (`docs/nexus/`).
