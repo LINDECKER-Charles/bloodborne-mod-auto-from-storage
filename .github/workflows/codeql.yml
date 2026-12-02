@@ -24,6 +24,10 @@ jobs:
           - language: actions
             build-mode: none
             runner: ubuntu-latest
+          # The Nexus Mods publisher (release/nexus), which runs with the Nexus key.
+          - language: python
+            build-mode: none
+            runner: ubuntu-latest
           # Traced build on the CI runner, rather than build-mode none: full precision on the code that ships.
           - language: csharp
             build-mode: manual
