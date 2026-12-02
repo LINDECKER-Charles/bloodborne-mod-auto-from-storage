@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        run: dotnet test BloodborneAutoRefill.slnx -c Release
+
+      - name: Package
+        shell: pwsh
+        run: ./release/package.ps1 -ExpectedVersion $env:GITHUB_REF_NAME.TrimStart('v')
+
+      - name: Release notes
+        shell: pwsh
+        run: |
+          $version = [regex]::Escape($env:GITHUB_REF_NAME.TrimStart('v'))
+          $section = [regex]::Match((Get-Content CHANGELOG.md -Raw), "(?ms)^## \[$version\][^\n]*\n(.*?)(?=^## |\z)")
+          if (-not $section.Success) { throw "CHANGELOG.md n'a pas de section [$version]." }
+          Set-Content -Path release-notes.md -Value $section.Groups[1].Value.Trim() -Encoding utf8
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME (Get-ChildItem artifacts/*.zip*).FullName --verify-tag --title $env:GITHUB_REF_NAME --notes-file release-notes.md
