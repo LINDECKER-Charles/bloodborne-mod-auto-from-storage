@@ -8,16 +8,22 @@
   .scene { background-image: url("captures/dream-workshop.png"); background-position: center 40%; filter: saturate(0.45) sepia(0.12) brightness(0.42) blur(3px); transform: scale(1.04); }
   .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.88), rgba(12, 14, 15, 0.55) 50%, rgba(12, 14, 15, 0.92)); }
 
-  .steps { position: absolute; left: 150px; right: 150px; top: 300px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .steps .panel { height: 480px; padding: 48px 44px 0; }
-  .steps .n { font-family: var(--display); font-weight: 400; font-size: 140px; line-height: 0.8; color: var(--gold-sheen); text-shadow: 0 0 18px rgba(201, 162, 94, 0.3); }
-  .steps h3 { margin-top: 44px; font-family: var(--display); font-weight: 500; font-size: 44px; letter-spacing: 0.02em; }
-  .steps p { margin-top: 14px; font-size: 28px; font-weight: 300; color: var(--parchment); }
-  .drop { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+  .ways { position: absolute; left: 150px; right: 150px; top: 290px; bottom: 150px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .ways .panel { padding: 46px 52px 0; }
+  .ways h2 { margin-top: 12px; font-family: var(--display); font-weight: 500; font-size: 54px; line-height: 1.05; letter-spacing: 0.01em; }
+
+  .steps { margin-top: 40px; display: flex; flex-direction: column; gap: 34px; list-style: none; }
+  .steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: start; }
+  .steps .n { font-family: var(--display); font-weight: 400; font-size: 58px; line-height: 0.82; color: var(--gold-sheen); text-shadow: 0 0 18px rgba(201, 162, 94, 0.3); }
+  .steps h3 { font-family: var(--display); font-weight: 500; font-size: 38px; line-height: 1.1; letter-spacing: 0.02em; }
+  .steps p { margin-top: 8px; font-size: 26px; font-weight: 300; color: var(--parchment); }
+
+  .drop { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
   .drop div { display: flex; align-items: center; gap: 10px; }
   .drop code { font-size: 21px; white-space: nowrap; }
-  .drop .folder { font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); padding: 6px 10px; border: 1px solid var(--hairline-strong); background: rgba(0, 0, 0, 0.4); white-space: nowrap; }
+  .drop .folder { min-width: 104px; text-align: center; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); padding: 6px 10px; border: 1px solid var(--hairline-strong); background: rgba(0, 0, 0, 0.4); white-space: nowrap; }
   .drop .to { color: var(--ember-glow); font-size: 26px; }
+  .drop .plus { font-size: 22px; font-weight: 300; color: var(--parchment); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -28,24 +34,54 @@
       <h1 class="title">Install</h1>
     </header>
 
-    <section class="steps">
+    <section class="ways">
       <div class="panel">
-        <div class="n">I</div>
-        <h3>Extract</h3>
-        <p>Outside the mods folder</p>
+        <div class="eyebrow">Patch 1.09</div>
+        <h2>Ready to use</h2>
+        <ol class="steps">
+          <li>
+            <div class="n">I</div>
+            <div>
+              <h3>Copy</h3>
+              <div class="drop">
+                <div><span class="folder">bbport</span><code>AutoRefillFromStorage</code><span class="to">&rarr;</span><code>mods\</code></div>
+                <div><span class="folder">shadPS4</span><code>dvdroot_ps4</code><span class="plus">+ manifest</span><span class="to">&rarr;</span><code>&lt;game&gt;-mods\</code></div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="n">II</div>
+            <div><h3>Restart the game</h3></div>
+          </li>
+        </ol>
       </div>
+
       <div class="panel">
-        <div class="n">II</div>
-        <h3>Double-click</h3>
-        <div class="drop">
-          <div><span class="folder">bbport</span><span class="to">&rarr;</span><code>install-bbport.cmd</code></div>
-          <div><span class="folder">shadPS4</span><span class="to">&rarr;</span><code>install-shadps4.cmd</code></div>
-        </div>
-        <p>Finds your folder by itself</p>
-      </div>
-      <div class="panel">
-        <div class="n">III</div>
-        <h3>Restart the game</h3>
+        <div class="eyebrow">Your own dump</div>
+        <h2>With the tool</h2>
+        <ol class="steps">
+          <li>
+            <div class="n">I</div>
+            <div>
+              <h3>Extract</h3>
+              <p>Outside the mods folder</p>
+            </div>
+          </li>
+          <li>
+            <div class="n">II</div>
+            <div>
+              <h3>Double-click</h3>
+              <div class="drop">
+                <div><span class="folder">bbport</span><span class="to">&rarr;</span><code>install-bbport.cmd</code></div>
+                <div><span class="folder">shadPS4</span><span class="to">&rarr;</span><code>install-shadps4.cmd</code></div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="n">III</div>
+            <div><h3>Restart the game</h3></div>
+          </li>
+        </ol>
       </div>
     </section>
   </div>

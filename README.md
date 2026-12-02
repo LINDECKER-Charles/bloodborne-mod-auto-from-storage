@@ -48,6 +48,8 @@ Confirmed in game (bbport). Didn't work for you?
 
 ## Install
 
+<p align="center"><img src="docs/images/install.png" alt="Install: copy the ready-to-use mod into bbport's mods folder or into shadPS4's -mods folder, or extract the tool and double-click its install script; then restart the game" width="100%"></p>
+
 **Ready to use** — patch 1.09, default items, nothing to run. Download it from [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/856?tab=files), then:
 
 - **bbport**: extract the archive into bbport's `mods` folder, so that you get `mods\AutoRefillFromStorage\dvdroot_ps4`;
@@ -58,8 +60,6 @@ Restart the game: bbport turns the mod on by itself.
 
 **With the tool** — your own items, another patch, or another param mod to keep: the tool builds the mod from your
 own dump.
-
-<p align="center"><img src="docs/images/install.png" alt="Install in three steps: extract, double-click the install script, restart the game" width="100%"></p>
 
 1. **Extract** `bb-auto-refill-<version>-win-x64.zip` from the
    [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) (or Nexus

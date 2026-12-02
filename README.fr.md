@@ -52,6 +52,8 @@ listés dans [`config/README.txt`](config/README.txt).
 
 ## Installation
 
+<p align="center"><img src="docs/images/install.png" alt="Installation : copier le mod prêt à l'emploi dans le dossier mods de bbport ou dans le dossier -mods de shadPS4, ou extraire l'outil et double-cliquer son script d'installation ; puis relancer le jeu" width="100%"></p>
+
 **Prêt à l'emploi** — version 1.09, objets par défaut, rien à lancer. Le télécharger sur [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/856?tab=files), puis :
 
 - **bbport** : extraire l'archive dans le dossier `mods` de bbport, pour obtenir
@@ -63,8 +65,6 @@ Relancer le jeu : bbport active le mod de lui-même.
 
 **Avec l'outil** — tes propres objets, une autre version du jeu, ou un autre mod de params à garder : l'outil
 construit le mod depuis ton propre dump.
-
-<p align="center"><img src="docs/images/install.png" alt="Installation en trois étapes : extraire, double-cliquer le script d'installation, relancer le jeu" width="100%"></p>
 
 1. **Extraire** `bb-auto-refill-<version>-win-x64.zip` depuis la
    [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) (ou
