@@ -11,7 +11,7 @@ fichier dit quoi mettre dans chaque champ du formulaire, dans l'ordre.
 |---|---|
 | `summary.txt` | *Brief overview* (287 caractères) |
 | `description.bbcode` | *Description* (éditeur en mode BBCode) |
-| `file-description.txt` | Description du fichier principal (253 caractères ; limite probable : 255) |
+| `file-description.txt` | Description du fichier principal (244 caractères ; limite probable : 255) |
 | `../../CHANGELOG.md` | *Changelogs* (section de la version) |
 | `../images/*.png` | *Images* (1920 × 1080, 16:9) |
 
@@ -21,8 +21,9 @@ fichier dit quoi mettre dans chaque champ du formulaire, dans l'ordre.
    `raw.githubusercontent.com/.../main/docs/images/*.png` et renvoie vers le dépôt. Si le dépôt porte un autre nom que
    `LINDECKER-Charles/bloodborne-mod-auto-from-storage`, remplacer l'URL partout
    (`git grep -l LINDECKER-Charles/bloodborne-mod-auto-from-storage`).
-2. **Release GitHub** : tag `v1.0.0` poussé → le workflow `Release` publie
-   `bb-auto-refill-1.0.0-win-x64.zip` et son `.sha256`. Le fichier envoyé sur Nexus est **ce zip, tel quel**.
+2. **Release GitHub** : `<Version>` 1.0.0 arrivée sur `main` → le job `release` du workflow `CI` publie
+   `bb-auto-refill-1.0.0-win-x64.zip` et son `.sha256` sous le tag `v1.0.0`. Le fichier envoyé sur Nexus est **ce zip,
+   tel quel**.
 3. Vérifier le zip : il ne contient que l'exécutable, `config/`, `local.settings.example.json`, `LICENSE`, `README.txt`
    et les cinq `.cmd` (`release/package.ps1` refuse tout autre fichier). Jamais de `.dcx`.
 
@@ -87,5 +88,6 @@ du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas versionnées
 
 - Ajouter l'URL Nexus aux README (étape « Extract » / « Extraire », à côté de la dernière release), aux fiches
   techniques (`docs/TECHNICAL*.md`, section *Install* / *Installation*) et à la release GitHub.
-- Mise à jour : nouvelle version dans `Directory.Build.props` et `CHANGELOG.md`, tag, puis sur Nexus *Upload file* avec
+- Mise à jour : nouvelle version dans `Directory.Build.props` et `CHANGELOG.md`, poussée sur `main` (la CI publie la
+  release), puis sur Nexus *Upload file* avec
   la même catégorie *Main Files* et l'ancien fichier passé en *Old versions*.

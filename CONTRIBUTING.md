@@ -32,7 +32,11 @@ scope of the code they test; CI and build files take none.
 
 ## Releases
 
-1. Set `<Version>` in `Directory.Build.props` and add its section to `CHANGELOG.md`.
-2. Tag `v<version>` on `main` and push the tag: the `Release` workflow tests, packages
-   (`release/package.ps1`) and publishes the GitHub release with the zip and its SHA-256.
+Declaring a version publishes it: no tag to push by hand.
+
+1. Set `<Version>` in `Directory.Build.props` and add its `## [<version>] - <date>` section to `CHANGELOG.md`, in the
+   same change. CI fails a version without its section (`release/notes.ps1`).
+2. Merge to `main`. Once the `CI` workflow has built, tested and packaged that commit, its `release` job tags
+   `v<version>` on it and publishes the GitHub release: the zip that run tested, its SHA-256, and the CHANGELOG section
+   as notes. A version already tagged is skipped, so every other push to `main` publishes nothing.
 3. Upload the same zip to Nexus Mods (`docs/nexus/`).

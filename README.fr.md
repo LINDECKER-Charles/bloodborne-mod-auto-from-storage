@@ -50,14 +50,16 @@ listés dans [`config/README.txt`](config/README.txt).
 
 ## Installation
 
-<p align="center"><img src="docs/images/install.png" alt="Installation en trois étapes : extraire, glisser un dossier sur le script d'installation, relancer le jeu" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Installation en trois étapes : extraire, double-cliquer le script d'installation, relancer le jeu" width="100%"></p>
 
 1. **Extraire** `bb-auto-refill-<version>-win-x64.zip` depuis la
    [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) où tu
    veux — **pas** dans le dossier `mods` de bbport.
-2. **Glisser un dossier** sur le script correspondant :
-   - **bbport** — ton dossier bbport (celui qui contient `Bloodborne.exe`) sur `install-bbport.cmd` ;
-   - **shadPS4** — le dossier du jeu (celui qui contient `eboot.bin`) sur `install-shadps4.cmd`.
+2. **Double-cliquer** le script correspondant : `install-bbport.cmd` ou `install-shadps4.cmd`. Il trouve bbport à
+   côté du jeu que lance son launcher, et Bloodborne parmi les dossiers de jeux de shadPS4, puis affiche le dossier
+   retenu. Introuvable, ou plusieurs candidats ? Glisser plutôt le dossier sur le script : pour **bbport**, ton
+   dossier bbport (celui qui contient `Bloodborne.exe`) ; pour **shadPS4**, le dossier du jeu (celui qui contient
+   `eboot.bin`).
 3. **Relancer le jeu.** bbport active le mod de lui-même.
 
 Il te faut **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conseillée) et Windows — autres systèmes :
@@ -68,9 +70,10 @@ Il te faut **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conseillé
 
 ## Désinstallation
 
-1. **Glisser le même dossier** qu'à l'installation sur le script correspondant, dans le dossier extrait :
-   - **bbport** — ton dossier bbport sur `uninstall-bbport.cmd` : il supprime `mods\AutoRefillFromStorage` ;
-   - **shadPS4** — le dossier du jeu sur `uninstall-shadps4.cmd` : il retire les fichiers du mod de `<jeu>-mods`.
+1. **Double-cliquer** le script correspondant, dans le dossier extrait (ou y glisser le même dossier qu'à
+   l'installation) :
+   - **bbport** — `uninstall-bbport.cmd` : il supprime `mods\AutoRefillFromStorage` ;
+   - **shadPS4** — `uninstall-shadps4.cmd` : il retire les fichiers du mod de `<jeu>-mods`.
 2. **Relancer le jeu** : seules les Fioles de sang et les Balles de vif-argent se rechargent de nouveau.
 
 L'outil ne retire que ce qu'il a posé, et s'arrête sans rien supprimer si un fichier n'est pas le sien (remplacé

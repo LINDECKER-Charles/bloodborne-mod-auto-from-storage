@@ -66,15 +66,26 @@ flowchart LR
 1. Download `bb-auto-refill-<version>-win-x64.zip` from the
    [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) (or from
    Nexus Mods) and extract it anywhere — **not** into bbport's `mods` folder.
-2. Install:
-   - **bbport**: drop your bbport folder (the one holding `Bloodborne.exe`) onto `install-bbport.cmd`.
-   - **shadPS4**: drop the game folder shadPS4 runs (the one holding `eboot.bin`) onto `install-shadps4.cmd`.
+2. Double-click `install-bbport.cmd` or `install-shadps4.cmd`. The tool prints the folder it found before using it.
 3. Restart the game.
 
-bbport enables a new mod folder by itself (launcher page "Mods & patches"). To use the `.cmd` files with a
-double-click instead, copy `local.settings.example.json` to `local.settings.json` and fill in your folders. For
-bbport, the game folder is read from its launcher (`%APPDATA%\bbport-launcher\settings.json`) when `gameDir` is not
-set.
+bbport enables a new mod folder by itself (launcher page "Mods & patches").
+
+Each folder comes from the first of: a folder dropped onto the `.cmd` file (`--dir`), `local.settings.json` (copy
+`local.settings.example.json`), then detection:
+
+- **bbport** records no location of its own. Its launcher records the game it plays (`game_dir` of
+  `%APPDATA%\bbport-launcher\settings.json`): bbport is looked for above that game folder and beside it, then above the
+  tool (release extracted inside bbport). A bbport folder holds `Bloodborne.exe` and `scripts\mods.py`.
+- **shadPS4**: Bloodborne among its game folders (`General.install_dirs` of `%APPDATA%\shadPS4\config.json`),
+  scanned like its launcher: a game holds `sce_sys\param.sfo` and `eboot.bin`, five levels deep at most, `-UPDATE` and
+  `-patch` skipped. Never taken from `gameDir` or bbport's launcher; if shadPS4 itself lists the game bbport plays, the
+  install warns that bbport loads the mod too.
+- **Game to read** (`list`, `build`, `install bbport`): `gameDir`, else the game of bbport's launcher, else the one
+  found in shadPS4.
+
+None found, or several: the tool stops and says where it looked; drop the folder onto the `.cmd` file instead. A
+portable shadPS4 (`user` beside its executable) or an older one (settings in `config.toml`) is not read.
 
 > The console messages are in French. Windows may warn about an unknown publisher: the executable is not code-signed.
 > It is built from this repository by GitHub Actions, and it never connects to the internet.
@@ -91,7 +102,7 @@ bb-auto-refill list                               # candidates, their refill fla
 bb-auto-refill reference                          # rewrite config/README.txt from the game
 bb-auto-refill build                              # generate the mod in out/AutoRefillFromStorage
 bb-auto-refill install bbport [--dir <bbport>]    # <bbport>\mods\AutoRefillFromStorage
-bb-auto-refill install shadps4 --dir <game>       # <game>-mods\dvdroot_ps4\...
+bb-auto-refill install shadps4 [--dir <game>]     # <game>-mods\dvdroot_ps4\...
 bb-auto-refill uninstall bbport|shadps4 [--dir <folder>]
 ```
 
@@ -166,8 +177,9 @@ From a clone, the tool finds `config/` and `local.settings.json` at the reposito
 | `release/` | Release packaging (`package.ps1`) and the files shipped next to the executable. |
 | `docs/` | This sheet, illustrations and their sources, Nexus Mods page. |
 
-`release/package.ps1` builds the self-contained Windows archive into `artifacts/`; pushing a `v*` tag publishes it as
-a GitHub release. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+`release/package.ps1` builds the self-contained Windows archive into `artifacts/`. A new `<Version>` in
+`Directory.Build.props` reaching `main` is published as a GitHub release once CI passes. See
+[CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Credits
 

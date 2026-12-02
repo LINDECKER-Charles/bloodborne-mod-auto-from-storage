@@ -44,14 +44,15 @@ Confirmed in game (bbport). Didn't work for you?
 [`config/auto-refill-items.json`](config/auto-refill-items.json): every accepted item is listed in
 [`config/README.txt`](config/README.txt).
 
-<p align="center"><img src="docs/images/install.png" alt="Install in three steps: extract, drop a folder on the install script, restart the game" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Install in three steps: extract, double-click the install script, restart the game" width="100%"></p>
 
 1. **Extract** `bb-auto-refill-<version>-win-x64.zip` from the
    [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) anywhere —
    **not** into bbport's `mods` folder.
-2. **Drop a folder** onto the matching script:
-   - **bbport** — your bbport folder (the one holding `Bloodborne.exe`) onto `install-bbport.cmd`;
-   - **shadPS4** — the game folder (the one holding `eboot.bin`) onto `install-shadps4.cmd`.
+2. **Double-click** the matching script: `install-bbport.cmd` or `install-shadps4.cmd`. It finds bbport next to the
+   game its launcher plays, and Bloodborne among shadPS4's game folders, then shows the folder it uses.
+   Not found, or more than one? Drop the folder onto the script instead: for **bbport**, your bbport folder (the one
+   holding `Bloodborne.exe`); for **shadPS4**, the game folder (the one holding `eboot.bin`).
 3. **Restart the game.** bbport turns the mod on by itself.
 
 You need **your own dump** of Bloodborne (CUSA03173, patch 1.09 recommended) and Windows — other systems:
@@ -62,9 +63,9 @@ You need **your own dump** of Bloodborne (CUSA03173, patch 1.09 recommended) and
 
 ## Uninstall
 
-1. **Drop the same folder** as for the install onto the matching script, in the folder you extracted:
-   - **bbport** — your bbport folder onto `uninstall-bbport.cmd`: it deletes `mods\AutoRefillFromStorage`;
-   - **shadPS4** — the game folder onto `uninstall-shadps4.cmd`: it removes the mod's files from `<game>-mods`.
+1. **Double-click** the matching script, in the folder you extracted (or drop the same folder as for the install):
+   - **bbport** — `uninstall-bbport.cmd`: it deletes `mods\AutoRefillFromStorage`;
+   - **shadPS4** — `uninstall-shadps4.cmd`: it removes the mod's files from `<game>-mods`.
 2. **Restart the game**: only Blood Vials and Quicksilver Bullets refill again.
 
 The tool removes only what it created, and stops without deleting anything if a file is not its own (replaced by
