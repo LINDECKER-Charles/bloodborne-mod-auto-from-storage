@@ -2,12 +2,14 @@
 the storage."""
 
 import contextlib
+import dataclasses
 import io
 import tempfile
 import unittest
 import urllib.error
 from email.message import Message
 from pathlib import Path
+from unittest import mock
 
 from release.nexus.__main__ import main
 from release.nexus.api import NexusApi, completion_document
@@ -205,13 +207,13 @@ class TransportTests(unittest.TestCase):
 class CommandTests(unittest.TestCase):
     """The shipped declaration and CHANGELOG.md, with the version 1.0.0 they always describe."""
 
-    def run_main(self, command, version="1.0.0", environ=None, archive_name=None):
+    def run_main(self, command, version="1.0.0", environ=None, archive_name=None, file="tool"):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        archive = Path(temporary.name) / (archive_name or read_declaration().archive_name_of(version))
+        archive = Path(temporary.name) / (archive_name or read_declaration(file).archive_name_of(version))
         archive.write_bytes(b"zip")
         connected = []
-        argv = [command, "--version", version]
+        argv = [command, "--version", version, "--file", file]
         if command == "publish":
             argv += ["--archive", str(archive)]
         output, errors = io.StringIO(), io.StringIO()
@@ -236,6 +238,27 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("bb-auto-refill-1.0.0-win-x64.zip", errors)
         self.assertNotIn(SECRET, errors)
+
+    def test_check_describes_the_ready_made_file(self):
+        status, output, _, _ = self.run_main("check", file="ready")
+        self.assertEqual(status, 0)
+        self.assertIn("bb-auto-refill-1.0.0-ready-1.09.zip", output)
+
+    def test_a_file_not_uploaded_yet_is_checked_but_never_published(self):
+        not_uploaded = dataclasses.replace(read_declaration(), file_id=None)
+        with mock.patch("release.nexus.__main__.read_declaration", return_value=not_uploaded):
+            checked, output, _, _ = self.run_main("check")
+            status, _, errors, connected = self.run_main("publish", environ={"NEXUS_API_KEY": SECRET})
+        self.assertEqual(checked, 0)
+        self.assertIn("fichier à créer à la main", output)
+        self.assertEqual(status, 1)
+        self.assertIn("fileId", errors)
+        self.assertEqual(connected, [])
+
+    def test_refuses_an_unknown_file(self):
+        status, _, errors, _ = self.run_main("check", archive_name="any.zip", file="other")
+        self.assertEqual(status, 1)
+        self.assertIn("other", errors)
 
     def test_refuses_a_version_that_changelog_does_not_describe(self):
         status, _, errors, _ = self.run_main("check", version="9.9.9")

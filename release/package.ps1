@@ -13,6 +13,7 @@ param()
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot 'archive.ps1')
 
 $root = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $root 'src/AutoRefill/AutoRefill.csproj'
@@ -41,18 +42,4 @@ $expected = @(
     'bb-auto-refill.exe', 'config/auto-refill-items.json', 'config/README.txt', 'local.settings.example.json', 'LICENSE', 'README.txt',
     'list.cmd', 'install-bbport.cmd', 'uninstall-bbport.cmd', 'install-shadps4.cmd', 'uninstall-shadps4.cmd'
 )
-$actual = Get-ChildItem -LiteralPath $stage -Recurse -File |
-    ForEach-Object { $_.FullName.Substring($stage.Length + 1).Replace('\', '/') } |
-    Sort-Object
-$unexpected = @($actual | Where-Object { $expected -notcontains $_ })
-$missing = @($expected | Where-Object { $actual -notcontains $_ })
-if ($unexpected.Count -gt 0 -or $missing.Count -gt 0) {
-    throw "Contenu de release inattendu. En trop : $($unexpected -join ', '). Manquant : $($missing -join ', ')."
-}
-
-# ZipFile rather than Compress-Archive: Windows PowerShell 5.1 writes '\' separators that other unzippers mishandle.
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-[System.IO.Compression.ZipFile]::CreateFromDirectory($stage, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $true)
-$hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-Set-Content -LiteralPath "$zip.sha256" -Value "$hash  $(Split-Path -Leaf $zip)" -Encoding Ascii
-Write-Output $zip
+New-ReleaseArchive -Stage $stage -Zip $zip -Expected $expected

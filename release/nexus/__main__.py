@@ -1,8 +1,9 @@
-"""Checks, then adds the archive of a release to its Nexus Mods file.
+"""Checks, then adds the archive of a release to one of its Nexus Mods files.
 
 `check` reads the declaration (`release/nexus.json`) and the changes of a version, offline: CI runs it on every build,
-so a version that Nexus would refuse fails on its pull request. `publish` adds the archive, the asset of the GitHub
-release, to the declared file. The API key only comes from the environment (`NEXUS_API_KEY`): never as an argument,
+so a version that Nexus would refuse fails on its pull request. `publish` adds an archive to the declared file named by
+`--file`: `tool` (default), the asset of the GitHub release, from CI; `ready`, the mod built by `release/ready.ps1`,
+from the maintainer's machine. The API key only comes from the environment (`NEXUS_API_KEY`): never as an argument,
 never written, never printed."""
 
 import argparse
@@ -13,7 +14,7 @@ from pathlib import Path
 
 from .api import NexusApi
 from .changelog import changes_of, read_changelog
-from .declaration import read_declaration
+from .declaration import TOOL, read_declaration
 from .publisher import NexusPlan, publish
 from .transport import Session, Storage
 from .versions import release_version
@@ -26,19 +27,24 @@ def parse_arguments(argv):
                                      description="Publication d'une release sur Nexus Mods.")
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="vérifie la fiche Nexus et les nouveautés d'une version, sans réseau")
-    check.add_argument("--version", required=True, help="version de Directory.Build.props")
-    send = commands.add_parser("publish", help="ajoute l'archive d'une version au fichier Nexus Mods")
-    send.add_argument("--version", required=True, help="version de Directory.Build.props")
-    send.add_argument("--archive", required=True, type=Path, help="archive de la release GitHub de cette version")
+    send = commands.add_parser("publish", help="ajoute l'archive d'une version à un fichier Nexus Mods")
+    for command in (check, send):
+        command.add_argument("--version", required=True, help="version de Directory.Build.props")
+        command.add_argument("--file", default=TOOL, help="fichier de release/nexus.json (défaut : tool)")
+    send.add_argument("--archive", required=True, type=Path, help="archive de cette version pour ce fichier")
     return parser.parse_args(argv)
 
 
 def plan_of(options):
     version = release_version(options.version)
-    declaration, changes = read_declaration(), read_changelog()
+    declaration, changes = read_declaration(options.file), read_changelog()
     changes_of(changes, version)
     archive = getattr(options, "archive", None)
     if archive is not None:
+        if declaration.file_id is None:
+            raise ValueError(f"Le fichier « {options.file} » n'a pas encore de fileId : déposer sa première version à la "
+                             "main sur Nexus Mods, puis reporter l'identifiant de son onglet Advanced dans "
+                             "release/nexus.json.")
         archive = verified_archive(archive, declaration.archive_name_of(version))
     return NexusPlan(declaration, version, archive, changes)
 
@@ -53,9 +59,9 @@ def verified_archive(path, expected_name):
 
 def describe(plan):
     declaration, version = plan.declaration, plan.version
+    target = f"fichier {declaration.file_id}" if declaration.file_id else "fichier à créer à la main"
     return (f"Nexus Mods : « {declaration.display_name_of(version)} » ({declaration.archive_name_of(version)}), "
-            f"{len(changes_of(plan.changes, version))} changement(s), fichier {declaration.file_id} "
-            f"de {declaration.page}.")
+            f"{len(changes_of(plan.changes, version))} changement(s), {target} de {declaration.page}.")
 
 
 def connect_to_nexus(api_key):
@@ -65,8 +71,8 @@ def connect_to_nexus(api_key):
 def main(argv=None, environ=os.environ, connect=connect_to_nexus, wait=time.sleep):
     options = parse_arguments(argv)
     try:
-        api = connect(environ.get(API_KEY_VARIABLE, "")) if options.command == "publish" else None
         plan = plan_of(options)
+        api = connect(environ.get(API_KEY_VARIABLE, "")) if options.command == "publish" else None
         print(describe(plan))
         if api is not None:
             publish(api, plan, print, wait)

@@ -27,7 +27,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows%20x64-8a0303?style=for-the-badge&labelColor=131718" alt="Télécharger pour Windows x64"></a>
+  <a href="https://www.nexusmods.com/bloodborne/mods/856?tab=files"><img src="https://img.shields.io/badge/Pr%C3%AAt%20%C3%A0%20l%27emploi-Nexus%20Mods-8a0303?style=for-the-badge&labelColor=131718" alt="Prêt à l'emploi, sur Nexus Mods"></a>
+  &nbsp;
+  <a href="https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest"><img src="https://img.shields.io/badge/Outil-Windows%20x64-9c7c4a?style=for-the-badge&labelColor=131718" alt="L'outil, pour Windows x64"></a>
   &nbsp;
   <a href="docs/TECHNICAL.fr.md"><img src="https://img.shields.io/badge/Fiche%20technique-%E2%86%92-c9a25e?style=for-the-badge&labelColor=131718" alt="Fiche technique"></a>
 </p>
@@ -50,11 +52,23 @@ listés dans [`config/README.txt`](config/README.txt).
 
 ## Installation
 
+**Prêt à l'emploi** — version 1.09, objets par défaut, rien à lancer. Le télécharger sur [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/856?tab=files), puis :
+
+- **bbport** : extraire l'archive dans le dossier `mods` de bbport, pour obtenir
+  `mods\AutoRefillFromStorage\dvdroot_ps4` ;
+- **shadPS4** : copier son dossier `dvdroot_ps4` et `auto-refill-from-storage.manifest.json` dans `<jeu>-mods`, le
+  dossier voisin du dossier du jeu (pour `D:\Jeux\CUSA03173` : `D:\Jeux\CUSA03173-mods`).
+
+Relancer le jeu : bbport active le mod de lui-même.
+
+**Avec l'outil** — tes propres objets, une autre version du jeu, ou un autre mod de params à garder : l'outil
+construit le mod depuis ton propre dump.
+
 <p align="center"><img src="docs/images/install.png" alt="Installation en trois étapes : extraire, double-cliquer le script d'installation, relancer le jeu" width="100%"></p>
 
 1. **Extraire** `bb-auto-refill-<version>-win-x64.zip` depuis la
-   [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) où tu
-   veux — **pas** dans le dossier `mods` de bbport.
+   [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) (ou
+   Nexus Mods) où tu veux — **pas** dans le dossier `mods` de bbport.
 2. **Double-cliquer** le script correspondant : `install-bbport.cmd` ou `install-shadps4.cmd`. Il trouve bbport à
    côté du jeu que lance son launcher, et Bloodborne parmi les dossiers de jeux de shadPS4, puis affiche le dossier
    retenu. Introuvable, ou plusieurs candidats ? Glisser plutôt le dossier sur le script : pour **bbport**, ton
@@ -62,13 +76,19 @@ listés dans [`config/README.txt`](config/README.txt).
    `eboot.bin`).
 3. **Relancer le jeu.** bbport active le mod de lui-même.
 
-Il te faut **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conseillée) et Windows — autres systèmes :
+L'outil demande **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conseillée) et Windows — autres systèmes :
 [compiler depuis les sources](docs/TECHNICAL.fr.md#développement).
 
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
 > Actions et ne se connecte jamais à internet.
 
 ## Désinstallation
+
+**Prêt à l'emploi** : supprimer `mods\AutoRefillFromStorage` (bbport), ou
+`dvdroot_ps4\param\gameparam\gameparam.parambnd.dcx` et `auto-refill-from-storage.manifest.json` de `<jeu>-mods`
+(shadPS4), puis relancer le jeu. Les scripts de désinstallation de l'outil le retirent aussi.
+
+**Avec l'outil** :
 
 1. **Double-cliquer** le script correspondant, dans le dossier extrait (ou y glisser le même dossier qu'à
    l'installation) :
@@ -84,8 +104,9 @@ dossier de jeu, un mod posé pour shadPS4 est aussi actif dans bbport : le retir
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>Aucun fichier du jeu distribué</b><br>L'outil génère le mod depuis ton propre
-    dump, puis prouve par diff qu'il n'a rien changé d'autre.</td>
+    <td width="50%" valign="top"><b>Fichiers du jeu</b><br>Aucun dans ce dépôt ni dans ses releases : l'outil génère
+    le mod depuis ton propre dump, puis prouve par diff qu'il n'a rien changé d'autre. Seul le fichier prêt à l'emploi
+    de Nexus Mods porte le fichier modifié, construit de la même façon depuis la version 1.09.</td>
     <td width="50%" valign="top"><b>En ligne</b><br>Seuls des fichiers de jeu locaux changent, rien n'est envoyé au
     serveur. Pas de patch de l'exécutable.</td>
   </tr>

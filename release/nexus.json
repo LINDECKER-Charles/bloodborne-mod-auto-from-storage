@@ -1,7 +1,18 @@
 {
   "page": "https://www.nexusmods.com/bloodborne/mods/856",
   "modId": "11630771438424",
-  "fileId": "8507322",
-  "displayName": "bb-auto-refill {version} (Windows)",
-  "archiveName": "bb-auto-refill-{version}-win-x64.zip"
+  "files": {
+    "tool": {
+      "fileId": "8507322",
+      "displayName": "bb-auto-refill {version} (Windows)",
+      "archiveName": "bb-auto-refill-{version}-win-x64.zip",
+      "description": "docs/nexus/file-description.txt"
+    },
+    "ready": {
+      "fileId": "8508345",
+      "displayName": "Ready to use {version} (game 1.09)",
+      "archiveName": "bb-auto-refill-{version}-ready-1.09.zip",
+      "description": "docs/nexus/ready-description.txt"
+    }
+  }
 }
