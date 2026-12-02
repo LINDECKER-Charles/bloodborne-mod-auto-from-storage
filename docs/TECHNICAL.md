@@ -1,0 +1,187 @@
+# Technical sheet — Auto-refill from Storage
+
+**English** · [Français](TECHNICAL.fr.md) · [← Back to the README](../README.md)
+
+## At a glance
+
+| Spec | Detail |
+|---|---|
+| **Game** | Bloodborne (PS4), CUSA03173 — patch 1.09 recommended |
+| **Runs on** | bbport, shadPS4 |
+| **Param changed** | `EquipParamGoods.isAutoReplenish`, one bit per chosen item |
+| **File generated** | `param/gameparam/gameparam.parambnd.dcx` |
+| **Items** | 19 by default, 69 accepted |
+| **Tool** | `bb-auto-refill`, self-contained Windows x64 executable, offline, built with .NET 10 |
+| **Shipped game files** | none: the mod is generated from your own dump |
+
+**Contents** — [How it works](#how-it-works) · [Requirements](#requirements) · [Install](#install) ·
+[Command line](#command-line) · [Configuration](#configuration) · [Compatibility](#compatibility) ·
+[Test in game](#test-in-game) · [Development](#development) · [Credits](#credits) · [Legal](#legal)
+
+## How it works
+
+The game's item table (`EquipParamGoods`) has a flag, `isAutoReplenish` ("refill automatically"). In the original
+game it is set on two items only: Quicksilver Bullets (900) and Blood Vial (1000). The mod sets it on the items of
+[`config/auto-refill-items.json`](../config/auto-refill-items.json), so they go through the same refill as vials, at
+the same moments: up to the amount you can carry, taken from storage. Leaving the Dream through a headstone triggers
+no refill, and needs none: arriving in the Dream already refilled you.
+
+`bb-auto-refill` reads your dump, flips one bit per item in `param/gameparam/gameparam.parambnd.dcx`, then verifies
+the result with a byte-by-byte diff: only those bits differ.
+
+```mermaid
+flowchart LR
+    dump["Your dump<br/>(CUSA03173)"] --> params["gameparam.parambnd.dcx<br/>isAutoReplenish = 1<br/>on each chosen item"]
+    params --> verify{"Verify<br/>byte diff"}
+    verify --> bbport["bbport<br/>mods\AutoRefillFromStorage"]
+    verify --> shad["shadPS4<br/>[game]-mods\dvdroot_ps4"]
+```
+
+### Default items (19)
+
+| Item | Carried | Item | Carried |
+|---|---:|---|---:|
+| Antidote | 10 | Rope Molotov Cocktail | 10 |
+| Sedative | 10 | Delayed Rope Molotov | 10 |
+| Beast Blood Pellet | 10 | Pungent Blood Cocktail | 10 |
+| Blue Elixir | 10 | Numbing Mist | 10 |
+| Molotov Cocktail | 10 | Fire Paper | 10 |
+| Delayed Molotov | 10 | Bolt Paper | 10 |
+| Poison Knife | 20 | Bone Marrow Ash | 10 |
+| Oil Urn | 10 | Lead Elixir | 3 |
+| Pebble | 20 | Shaman Bone Blade | 3 |
+| Throwing Knife | 20 | | |
+
+"Carried" is the most you can hold (patch 1.09): a refill tops you up to that amount if storage has enough.
+
+## Requirements
+
+- Your own dump of Bloodborne (CUSA03173: the folder holding `eboot.bin` and `dvdroot_ps4`). Patch 1.09
+  recommended.
+- **bbport** or **shadPS4**.
+- Windows for the ready-made release. Other systems: build from source (see [Development](#development)).
+
+## Install
+
+1. Download `bb-auto-refill-<version>-win-x64.zip` from the
+   [latest release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) (or from
+   Nexus Mods) and extract it anywhere — **not** into bbport's `mods` folder.
+2. Install:
+   - **bbport**: drop your bbport folder (the one holding `Bloodborne.exe`) onto `install-bbport.cmd`.
+   - **shadPS4**: drop the game folder shadPS4 runs (the one holding `eboot.bin`) onto `install-shadps4.cmd`.
+3. Restart the game.
+
+bbport enables a new mod folder by itself (launcher page "Mods & patches"). To use the `.cmd` files with a
+double-click instead, copy `local.settings.example.json` to `local.settings.json` and fill in your folders. For
+bbport, the game folder is read from its launcher (`%APPDATA%\bbport-launcher\settings.json`) when `gameDir` is not
+set.
+
+> The console messages are in French. Windows may warn about an unknown publisher: the executable is not code-signed.
+> It is built from this repository by GitHub Actions, and it never connects to the internet.
+
+To uninstall, do the same with `uninstall-bbport.cmd` or `uninstall-shadps4.cmd`: only files the tool created (checked
+by hash) are removed, and the game returns to its original behaviour.
+
+## Command line
+
+The `.cmd` files are shortcuts for `bb-auto-refill.exe`:
+
+```sh
+bb-auto-refill list                               # candidates, their refill flag, whether the list holds them (--all: every item)
+bb-auto-refill reference                          # rewrite config/README.txt from the game
+bb-auto-refill build                              # generate the mod in out/AutoRefillFromStorage
+bb-auto-refill install bbport [--dir <bbport>]    # <bbport>\mods\AutoRefillFromStorage
+bb-auto-refill install shadps4 --dir <game>       # <game>-mods\dvdroot_ps4\...
+bb-auto-refill uninstall bbport|shadps4 [--dir <folder>]
+```
+
+Options: `--game <folder>` (dump to read), `--items <file>` (another item list), `--base <file>` (stack on another
+mod, [below](#stack-with-another-param-mod)), `--force` (replace a file this tool did not create).
+`bb-auto-refill --help` lists everything.
+
+## Configuration
+
+### Choose the items
+
+Edit [`config/auto-refill-items.json`](../config/auto-refill-items.json) (game ID plus English name, checked against
+your game when building), then run the install again. The tool reads it when it builds the mod; the game never does.
+
+- **Every possible value**: [`config/README.txt`](../config/README.txt), shipped next to it, documents the format and
+  lists the 69 items the mod accepts, with their English and French names. The 19 defaults are marked `yes`. An item
+  that cannot go to storage, or that you carry one at a time, is refused. `list` reads the same table from your own
+  game.
+- **Defaults**: without the file, or without its `items` key, the tool uses its built-in copy of the shipped list.
+- **Errors**: broken JSON, an unknown key (a typo such as `"item"`), an empty list or a duplicated ID stop the build
+  with an error. The defaults never silently replace a file you wrote.
+
+### Stack with another param mod
+
+A param mod replaces the whole `gameparam.parambnd.dcx` archive: the last one loaded wins. To keep both, build this mod
+**on top of** the other mod's file:
+
+```sh
+bb-auto-refill install bbport --base "<other mod>\dvdroot_ps4\param\gameparam\gameparam.parambnd.dcx"
+```
+
+then order this mod **after** the other one in bbport's "Mods & patches": its param file holds both changes, the other
+mod's remaining files stay active. `install` warns about other mods that replace the params. Under shadPS4,
+`install shadps4 --base <file> --force` replaces the file in `-mods` with the stacked version.
+
+## Compatibility
+
+- **bbport**: if `bbport.ini` sets a `fov` other than 43, bbport's field of view goes through the same file and is
+  ignored while the mod is active (the tool warns about it).
+- **shadPS4**: `<game>-mods` is read before `<game>-UPDATE`; the tool builds from the effective file (update first).
+  bbport reads `<game>-mods` too: if shadPS4 and bbport share one game folder, a mod installed for shadPS4 is active in
+  bbport, and `uninstall bbport` does not remove it (`uninstall shadps4` does).
+- **Seamless co-op (BBSC)**: compatible. Its files (`seamless\`) replace event files and patch the HUD, never the
+  params.
+- **Online**: only local game files change, nothing is sent to the server. No executable patch: bbport disables those
+  online, not file mods.
+- **Saves**: untouched. Removing the mod restores the original behaviour.
+
+## Test in game
+
+1. Put at least 10 Fire Paper in storage, keep only 2 on you.
+2. Die, or rest at a lamp, or travel to the Dream.
+3. Expected: 10 Fire Paper on you, storage reduced by as many.
+
+## Development
+
+Requires the .NET 10 SDK or newer.
+
+```sh
+dotnet build BloodborneAutoRefill.slnx
+dotnet test BloodborneAutoRefill.slnx   # tests on game files are skipped without a dump (BB_GAME_DIR or local.settings.json)
+dotnet run --project src/AutoRefill -- list
+```
+
+From a clone, the tool finds `config/` and `local.settings.json` at the repository root and writes to `out/`.
+
+| Folder | Content |
+|---|---|
+| `src/Bloodborne.Formats` | Reading and writing the game's formats: DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
+| `src/AutoRefill` | The mod tool (`bb-auto-refill`): patching, packaging, bbport and shadPS4 deployment. |
+| `src/Bloodborne.Dump` | Extraction of reference data from a dump (`bb-dump`). |
+| `release/` | Release packaging (`package.ps1`) and the files shipped next to the executable. |
+| `docs/` | This sheet, illustrations and their sources, Nexus Mods page. |
+
+`release/package.ps1` builds the self-contained Windows archive into `artifacts/`; pushing a `v*` tag publishes it as
+a GitHub release. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## Credits
+
+Thanks to the FromSoftware modding community, whose tools and documentation (Smithbox, WitchyBND, DarkScript3,
+Paramdex) map these formats. The tool reads the param definitions shipped with the game itself (PARAMDEF) and depends
+on no third-party modding library.
+
+## Legal
+
+Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony Interactive Entertainment. Bloodborne
+is a trademark of Sony Interactive Entertainment. This repository and its releases contain **no game file**: the mod
+is generated on your machine from your own copy of the game. The generated files (`out/`, `*.dcx`) contain
+FromSoftware data — do not redistribute them.
+
+Code under the [MIT license](../LICENSE). The illustrations in `docs/images` show game imagery © FromSoftware / Sony
+Interactive Entertainment, via bloodborne-wiki.com, and the Bloodborne Legendary Run logo belongs to its project:
+neither is covered by the MIT license (see [docs/images/CREDITS.md](images/CREDITS.md)).

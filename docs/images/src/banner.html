@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Banner</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* The Hunter's Dream under the full moon, mirrored so the moon sits away from the title. */
+  .scene { background-image: url("captures/dream-moon.png"); transform: scaleX(-1); filter: saturate(0.5) sepia(0.12) brightness(0.62) contrast(1.08); }
+  .shade {
+    background:
+      linear-gradient(90deg, rgba(12, 14, 15, 0.95) 0%, rgba(12, 14, 15, 0.82) 34%, rgba(12, 14, 15, 0.2) 62%, rgba(12, 14, 15, 0) 80%),
+      linear-gradient(0deg, rgba(12, 14, 15, 0.8) 0%, rgba(12, 14, 15, 0) 30%),
+      radial-gradient(circle 260px at 1190px 520px, rgba(176, 209, 234, 0.12), transparent 100%);
+  }
+
+  .copy { position: absolute; left: 150px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; }
+  .copy .title { margin-top: 18px; font-size: 140px; line-height: 1; }
+  .copy .divider { margin: 30px 0 0 -18px; width: 380px; }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="copy">
+      <div class="eyebrow">bbport &nbsp;&middot;&nbsp; shadPS4</div>
+      <h1 class="title">Auto-refill<br><em>from Storage</em></h1>
+      <div class="divider"></div>
+    </div>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Bloodborne — Auto-refill from storage
+
+Mod Bloodborne (PS4 1.09) pour bbport et shadPS4, généré par un patcher C# depuis le dump de l'utilisateur.
+Voir `README.md`.
+
+- Modding Bloodborne : skill `bloodborne-modding` (`.claude/skills/`) et base de connaissance `kb/` — locaux,
+  gitignorés. Consigner chaque fait nouveau dans `kb/` (marqué [vérifié] ou [hypothèse]) et chaque mod dans
+  `kb/journal/`.
+- Ne jamais versionner de fichier du jeu ni de sortie générée (`out/`). Lecture seule sur le dump et sur bbport,
+  hors création de notre dossier de mod.
+- Après modification : `dotnet build BloodborneAutoRefill.slnx` (warnings = erreurs) et `dotnet test BloodborneAutoRefill.slnx`.
+
+## commit
+
+Carte `chemin → scope` (Conventional Commits en français). Les tests prennent le scope du code testé.
+
+| Chemin | Scope |
+|---|---|
+| `src/Bloodborne.Formats/**`, `tests/Bloodborne.Formats.Tests/**` | `formats` |
+| `src/AutoRefill/Patching/**`, `config/**` | `patch` |
+| `src/AutoRefill/Packaging/**` | `package` |
+| `src/AutoRefill/Deployment/**` | `deploy` |
+| `src/AutoRefill/` (autres fichiers), `tests/AutoRefill.Tests/**` | `cli` |
+| `src/Bloodborne.Dump/**` | `dump` |
+| `release/**` | `release` |
+| `README*.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `docs/**` | `docs` |
+| `.github/workflows/**` | `ci` (sans scope) |
+| `*.slnx`, `Directory.*.props`, `global.json`, `.gitignore`, `.gitattributes`, `local.settings.example.json`, `LICENSE`, `.github/ISSUE_TEMPLATE/**` | `build` / `chore` (sans scope) |

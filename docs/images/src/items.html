@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Default items</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .scene { background-image: url("captures/workshop-desk.png"); filter: saturate(0.5) sepia(0.15) brightness(0.4) blur(4px); transform: scale(1.04); }
+  .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.88), rgba(12, 14, 15, 0.6) 50%, rgba(12, 14, 15, 0.92)); }
+
+  .grid { position: absolute; left: 150px; right: 150px; top: 250px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .item { display: flex; align-items: center; gap: 16px; height: 156px; padding: 0 14px; }
+  .item .slot { width: 112px; height: 112px; flex: none; }
+  .item .name { font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.2; }
+  .item .max { margin-top: 6px; font-size: 26px; letter-spacing: 0.04em; color: var(--ember-glow); }
+  .item.custom { border-style: dashed; border-color: rgba(201, 162, 94, 0.45); background: rgba(8, 9, 10, 0.5); }
+  .item.custom .slot { display: flex; align-items: center; justify-content: center; font-family: var(--display); font-size: 64px; color: var(--gold-sheen); }
+  .item.custom .name { color: var(--parchment); }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="shade"></div>
+  <div class="content">
+    <header class="plate-head">
+      <h1 class="title">Default <em>items</em></h1>
+    </header>
+    <section class="grid" id="grid"></section>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+  <script>
+    // Carry limits read from patch 1.09 (bb-auto-refill list); icons are captures/items/<slug>.png.
+    const items = [
+      ["antidote", "Antidote", 10], ["sedative", "Sedative", 10], ["beast-blood-pellet", "Beast Blood Pellet", 10],
+      ["blue-elixir", "Blue Elixir", 10], ["molotov-cocktail", "Molotov Cocktail", 10], ["delayed-molotov", "Delayed Molotov", 10],
+      ["poison-knife", "Poison Knife", 20], ["oil-urn", "Oil Urn", 10], ["pebble", "Pebble", 20],
+      ["throwing-knife", "Throwing Knife", 20], ["rope-molotov-cocktail", "Rope Molotov Cocktail", 10],
+      ["delayed-rope-molotov", "Delayed Rope Molotov", 10], ["pungent-blood-cocktail", "Pungent Blood Cocktail", 10],
+      ["numbing-mist", "Numbing Mist", 10], ["fire-paper", "Fire Paper", 10], ["bolt-paper", "Bolt Paper", 10],
+      ["bone-marrow-ash", "Bone Marrow Ash", 10], ["lead-elixir", "Lead Elixir", 3], ["shaman-bone-blade", "Shaman Bone Blade", 3],
+    ];
+    const grid = document.getElementById("grid");
+    for (const [slug, name, max] of items) {
+      grid.insertAdjacentHTML("beforeend",
+        `<div class="item panel"><div class="slot"><img src="captures/items/${slug}.png" alt=""></div>` +
+        `<div><div class="name">${name}</div><div class="max">&times;${max}</div></div></div>`);
+    }
+    grid.insertAdjacentHTML("beforeend",
+      `<div class="item panel custom"><div class="slot">+</div><div class="name">Any storable consumable</div></div>`);
+  </script>
+</body>
+</html>

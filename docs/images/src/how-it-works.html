@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How it works</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .scene { background-image: url("captures/workshop.png"); filter: saturate(0.45) sepia(0.12) brightness(0.42) blur(3px); transform: scale(1.03); }
+  .shade { background: linear-gradient(180deg, rgba(12, 14, 15, 0.85), rgba(12, 14, 15, 0.55) 45%, rgba(12, 14, 15, 0.9)); }
+
+  .triggers { position: absolute; left: 150px; right: 150px; top: 290px; bottom: 140px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .triggers .panel { display: flex; flex-direction: column; overflow: hidden; }
+  .shot { position: relative; flex: 1; background: #050606 center / cover no-repeat; filter: saturate(0.6) sepia(0.1); }
+  .shot::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 -70px 60px -20px rgba(8, 9, 10, 0.95), inset 0 0 60px rgba(0, 0, 0, 0.5); }
+  .shot.died { display: flex; align-items: center; justify-content: center; filter: none;
+    background: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.85) 44%, rgba(0, 0, 0, 0.85) 58%, transparent 66%), radial-gradient(ellipse at 50% 50%, #1f1312, #050606 75%); }
+  .shot.died span { position: relative; z-index: 1; font-size: 50px; color: #8a0303; text-shadow: 0 0 18px rgba(138, 3, 3, 0.55); letter-spacing: 0.2em; }
+  .triggers h4 { padding: 22px 24px 26px; font-family: var(--display); font-weight: 500; font-size: 34px; line-height: 1.15; }
+</style>
+</head>
+<body>
+  <div class="scene"></div>
+  <div class="shade"></div>
+  <div class="content">
+    <header class="plate-head">
+      <h1 class="title">When your items <em>refill</em></h1>
+    </header>
+
+    <section class="triggers">
+      <div class="panel">
+        <div class="shot" style="background-image:url('captures/lamp.jpg'); background-position: 30% 40%;"></div>
+        <h4>Rest at a lamp</h4>
+      </div>
+      <div class="panel">
+        <div class="shot died"><span class="grand">You died</span></div>
+        <h4>Die</h4>
+      </div>
+      <div class="panel">
+        <div class="shot" style="background-image:url('captures/dream-workshop.png'); background-position: 30% 50%;"></div>
+        <h4>Travel to the Dream</h4>
+      </div>
+    </section>
+  </div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="frame"><i></i><i></i><i></i><i></i></div>
+</body>
+</html>
