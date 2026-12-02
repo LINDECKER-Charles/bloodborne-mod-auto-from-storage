@@ -1,10 +1,13 @@
 {
-  // Copier en local.settings.json (non versionné) et adapter. Chaque valeur peut être passée en ligne de commande.
-  // Dossier du jeu dumpé (contient eboot.bin et dvdroot_ps4), celui que bbport lance.
-  "gameDir": "D:\\Jeux\\Bloodborne\\CUSA03173",
-  // Dossier de bbport (contient Bloodborne.exe et mods\).
-  "bbportDir": "D:\\Jeux\\bbport",
-  // Dossier du jeu lancé par shadPS4 (requis pour install/uninstall shadps4 ; jamais déduit de gameDir, que bbport
-  // lit aussi via <jeu>-mods).
+  // Facultatif : à copier en local.settings.json (non versionné) quand la détection ne trouve pas un dossier, ou en
+  // trouve plusieurs. Chaque valeur peut aussi être passée en ligne de commande.
+  // Dossier du jeu dumpé à lire (contient eboot.bin et dvdroot_ps4), ex. "D:\Jeux\Bloodborne\CUSA03173".
+  // Absent : le jeu du launcher bbport, sinon celui trouvé dans shadPS4.
+  "gameDir": null,
+  // Dossier de bbport (contient Bloodborne.exe et mods\), ex. "D:\Jeux\bbport". Absent : cherché près du jeu de son
+  // launcher, puis au-dessus de l'outil.
+  "bbportDir": null,
+  // Dossier du jeu lancé par shadPS4. Absent : cherché dans les dossiers de jeux de shadPS4, jamais déduit de gameDir
+  // (bbport lit aussi <jeu>-mods).
   "shadps4GameDir": null
 }
