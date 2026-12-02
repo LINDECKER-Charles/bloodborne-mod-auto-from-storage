@@ -1,5 +1,7 @@
 name: CI
 
+# Every push and pull request builds, tests and packages. On main, a <Version> of Directory.Build.props that has no tag
+# yet is published as a GitHub release, with the archive this run tested.
 on:
   push:
     branches: [main]
@@ -12,6 +14,8 @@ jobs:
   build:
     # Windows: the tool targets bbport's Windows layout and ships as a win-x64 executable.
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
 
@@ -26,12 +30,67 @@ jobs:
       - name: Test
         run: dotnet test BloodborneAutoRefill.slnx -c Release --no-build
 
+      - name: Version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (dotnet msbuild src/AutoRefill/AutoRefill.csproj -getProperty:Version -nologo | Out-String).Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $version) { throw 'Version introuvable dans Directory.Build.props.' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
       - name: Package
         shell: pwsh
         run: ./release/package.ps1
 
+      # A version without its CHANGELOG.md section fails here, on its pull request.
+      - name: Release notes
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: ./release/notes.ps1 -Version $env:VERSION -Path artifacts/release-notes.md
+
       - uses: actions/upload-artifact@v7
         with:
           name: bb-auto-refill-win-x64
-          path: artifacts/*.zip*
+          path: |
+            artifacts/*.zip*
+            artifacts/release-notes.md
           if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # One publication at a time: a later run of the same version finds its tag and stops.
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.build.outputs.version }}
+    steps:
+      - name: New version?
+        id: tag
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq "map(select(.ref == \"refs/tags/$TAG\")) | length")
+          if [ "$count" -gt 0 ]; then
+            echo "::notice::$TAG existe déjà : rien à publier."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/download-artifact@v8
+        if: steps.tag.outputs.new == 'true'
+        with:
+          name: bb-auto-refill-win-x64
+          path: artifacts
+
+      # Creates the tag on the tested commit. A tag created with GITHUB_TOKEN starts no other workflow.
+      - name: Publish
+        if: steps.tag.outputs.new == 'true'
+        run: >-
+          gh release create "$TAG" artifacts/*.zip artifacts/*.zip.sha256
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG" --notes-file artifacts/release-notes.md
