@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bloodborne.Formats/Bloodborne.Formats.csproj" />
+    <Project Path="src/AutoRefill/AutoRefill.csproj" />
+    <Project Path="src/Bloodborne.Dump/Bloodborne.Dump.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bloodborne.Formats.Tests/Bloodborne.Formats.Tests.csproj" />
+    <Project Path="tests/AutoRefill.Tests/AutoRefill.Tests.csproj" />
+  </Folder>
+</Solution>
