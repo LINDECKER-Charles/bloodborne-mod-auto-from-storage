@@ -10,10 +10,11 @@ This archive holds a tool, not game files. It builds the mod on your machine fro
 (PS4 CUSA03173, patch 1.09 recommended), for bbport or shadPS4.
 
 INSTALL
-  bbport  : drop your bbport folder (the one holding Bloodborne.exe) onto install-bbport.cmd, then restart the game.
-  shadPS4 : drop the game folder shadPS4 runs (the one holding eboot.bin) onto install-shadps4.cmd, then restart.
-  Prefer double-clicking? Copy local.settings.example.json to local.settings.json, fill in your folders, then
-  double-click the .cmd files.
+  Double-click install-bbport.cmd (bbport) or install-shadps4.cmd (shadPS4), then restart the game.
+  The tool finds bbport next to the game its launcher plays, and Bloodborne among shadPS4's game folders, and shows
+  the folder it uses. Not found, or more than one? Drop the folder onto the .cmd file instead: your bbport folder (the
+  one holding Bloodborne.exe), or the game folder shadPS4 runs (the one holding eboot.bin). To keep it, copy
+  local.settings.example.json to local.settings.json and fill it in.
 
 UNINSTALL
   Same with uninstall-bbport.cmd or uninstall-shadps4.cmd. Only the files this tool created are removed.
@@ -41,11 +42,11 @@ Cette archive contient un outil, pas de fichier du jeu. Il génère le mod sur t
 Bloodborne (PS4 CUSA03173, version 1.09 conseillée), pour bbport ou shadPS4.
 
 INSTALLER
-  bbport  : glisse ton dossier bbport (celui qui contient Bloodborne.exe) sur install-bbport.cmd, puis relance le jeu.
-  shadPS4 : glisse le dossier du jeu lancé par shadPS4 (celui qui contient eboot.bin) sur install-shadps4.cmd, puis
-            relance le jeu.
-  Pour lancer d'un double-clic : copie local.settings.example.json en local.settings.json, renseigne tes dossiers,
-  puis double-clique les fichiers .cmd.
+  Double-clique install-bbport.cmd (bbport) ou install-shadps4.cmd (shadPS4), puis relance le jeu.
+  L'outil trouve bbport à côté du jeu que lance son launcher, et Bloodborne parmi les dossiers de jeux de shadPS4, et
+  affiche le dossier retenu. Introuvable, ou plusieurs candidats ? Glisse plutôt le dossier sur le .cmd : ton dossier
+  bbport (celui qui contient Bloodborne.exe), ou le dossier du jeu lancé par shadPS4 (celui qui contient eboot.bin).
+  Pour le retenir, copie local.settings.example.json en local.settings.json et renseigne-le.
 
 DÉSINSTALLER
   Pareil avec uninstall-bbport.cmd ou uninstall-shadps4.cmd. Seuls les fichiers posés par l'outil sont retirés.
