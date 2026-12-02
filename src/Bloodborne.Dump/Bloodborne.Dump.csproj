@@ -8,6 +8,6 @@
     <PackageReference Include="System.CommandLine" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Bloodborne.Formats\Bloodborne.Formats.csproj" />
+    <ProjectReference Include="..\..\lib\bloodborne-formats\src\Bloodborne.Formats\Bloodborne.Formats.csproj" />
   </ItemGroup>
 </Project>

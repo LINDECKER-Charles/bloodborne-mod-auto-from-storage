@@ -16,7 +16,6 @@ Carte `chemin → scope` (Conventional Commits en français). Les tests prennent
 
 | Chemin | Scope |
 |---|---|
-| `src/Bloodborne.Formats/**`, `tests/Bloodborne.Formats.Tests/**` | `formats` |
 | `src/AutoRefill/Patching/**`, `config/**` | `patch` |
 | `src/AutoRefill/Packaging/**` | `package` |
 | `src/AutoRefill/Deployment/**` | `deploy` |
@@ -25,4 +24,5 @@ Carte `chemin → scope` (Conventional Commits en français). Les tests prennent
 | `release/**` | `release` |
 | `README*.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CLAUDE.md`, `docs/**` | `docs` |
 | `.github/workflows/**`, `.github/dependabot.yml` | `ci` (sans scope) |
+| `lib/bloodborne-formats` (sous-module, dépôt `bloodborne-formats`) | `build(deps)` |
 | `*.slnx`, `Directory.*.props`, `global.json`, `nuget.config`, `.gitignore`, `.gitattributes`, `local.settings.example.json`, `LICENSE`, `.github/ISSUE_TEMPLATE/**` | `build` / `chore` (sans scope) |
