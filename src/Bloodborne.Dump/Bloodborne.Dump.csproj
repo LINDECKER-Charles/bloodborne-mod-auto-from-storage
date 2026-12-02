@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>bb-dump</AssemblyName>
+    <RootNamespace>Bloodborne.Dump</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bloodborne.Formats\Bloodborne.Formats.csproj" />
+  </ItemGroup>
+</Project>
