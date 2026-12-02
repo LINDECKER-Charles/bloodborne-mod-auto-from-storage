@@ -55,11 +55,21 @@ Confirmed in game (bbport). Didn't work for you?
 3. **Restart the game.** bbport turns the mod on by itself.
 
 You need **your own dump** of Bloodborne (CUSA03173, patch 1.09 recommended) and Windows — other systems:
-[build from source](docs/TECHNICAL.md#development). To uninstall, drop the same folder onto `uninstall-bbport.cmd` or
-`uninstall-shadps4.cmd`: only the files the tool created are removed.
+[build from source](docs/TECHNICAL.md#development).
 
 > Windows may warn about an unknown publisher: the executable is not code-signed. It is built from this repository by
 > GitHub Actions and never connects to the internet.
+
+## Uninstall
+
+1. **Drop the same folder** as for the install onto the matching script, in the folder you extracted:
+   - **bbport** — your bbport folder onto `uninstall-bbport.cmd`: it deletes `mods\AutoRefillFromStorage`;
+   - **shadPS4** — the game folder onto `uninstall-shadps4.cmd`: it removes the mod's files from `<game>-mods`.
+2. **Restart the game**: only Blood Vials and Quicksilver Bullets refill again.
+
+The tool removes only what it created, and stops without deleting anything if a file is not its own (replaced by
+another mod since, for instance). Your saves are untouched. If shadPS4 and bbport share one game folder, a mod
+installed for shadPS4 is also active in bbport: remove it with `uninstall-shadps4.cmd`.
 
 ## Good to know
 

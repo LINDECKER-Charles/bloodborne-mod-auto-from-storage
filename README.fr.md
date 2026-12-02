@@ -61,11 +61,21 @@ listés dans [`config/README.txt`](config/README.txt).
 3. **Relancer le jeu.** bbport active le mod de lui-même.
 
 Il te faut **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conseillée) et Windows — autres systèmes :
-[compiler depuis les sources](docs/TECHNICAL.fr.md#développement). Pour désinstaller, glisser le même dossier sur
-`uninstall-bbport.cmd` ou `uninstall-shadps4.cmd` : seuls les fichiers posés par l'outil sont retirés.
+[compiler depuis les sources](docs/TECHNICAL.fr.md#développement).
 
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
 > Actions et ne se connecte jamais à internet.
+
+## Désinstallation
+
+1. **Glisser le même dossier** qu'à l'installation sur le script correspondant, dans le dossier extrait :
+   - **bbport** — ton dossier bbport sur `uninstall-bbport.cmd` : il supprime `mods\AutoRefillFromStorage` ;
+   - **shadPS4** — le dossier du jeu sur `uninstall-shadps4.cmd` : il retire les fichiers du mod de `<jeu>-mods`.
+2. **Relancer le jeu** : seules les Fioles de sang et les Balles de vif-argent se rechargent de nouveau.
+
+L'outil ne retire que ce qu'il a posé, et s'arrête sans rien supprimer si un fichier n'est pas le sien (remplacé
+depuis par un autre mod, par exemple). Tes sauvegardes ne sont pas touchées. Si shadPS4 et bbport partagent le même
+dossier de jeu, un mod posé pour shadPS4 est aussi actif dans bbport : le retirer avec `uninstall-shadps4.cmd`.
 
 ## Bon à savoir
 
