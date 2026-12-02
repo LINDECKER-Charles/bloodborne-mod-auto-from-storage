@@ -11,7 +11,7 @@ fichier dit quoi mettre dans chaque champ du formulaire, dans l'ordre.
 |---|---|
 | `summary.txt` | *Brief overview* (287 caractères) |
 | `description.bbcode` | *Description* (éditeur en mode BBCode) |
-| `file-description.txt` | Description du fichier principal (319 caractères) |
+| `file-description.txt` | Description du fichier principal (253 caractères ; limite probable : 255) |
 | `../../CHANGELOG.md` | *Changelogs* (section de la version) |
 | `../images/*.png` | *Images* (1920 × 1080, 16:9) |
 
