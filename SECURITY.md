@@ -42,7 +42,9 @@ proving it was built by this repository's `CI` workflow from the tagged commit. 
 gh attestation verify bb-auto-refill-<version>-win-x64.zip --repo LINDECKER-Charles/bloodborne-mod-auto-from-storage
 ```
 
-It works on any copy of the archive, Nexus Mods included, as long as it is byte-identical to the release.
+It works on any copy of the archive, Nexus Mods included, as long as it is byte-identical to the release. The
+ready-to-use file on Nexus Mods (`bb-auto-refill-<version>-ready-1.09.zip`) has no attestation of its own: the
+maintainer builds it from patch 1.09 with the attested tool of the same release, and it contains no executable.
 
 ## How the repository protects itself
 

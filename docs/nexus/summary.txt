@@ -1,1 +1,1 @@
-Your chosen consumables (Fire Paper, Beast Blood Pellets, Throwing Knives...) refill from storage like Blood Vials and Quicksilver Bullets: at lamps, on death, on travel to the Hunter's Dream. For bbport and shadPS4. A small tool builds the mod from your own dump: no game files shipped.
+Your chosen consumables (Fire Paper, Beast Blood Pellets, Throwing Knives...) refill from storage like Blood Vials and Quicksilver Bullets: at lamps, on death, on travel to the Hunter's Dream. For bbport and shadPS4. Ready to use for patch 1.09, or a tool that builds it from your own dump.

@@ -6,8 +6,9 @@ the default list.
 ## Ground rules
 
 - **No game files, ever.** Do not commit, attach or paste `.dcx`, `.bnd`, `.param`, `.fmg`, `.emevd` files or the
-  tool's output (`out/`). The repository and its releases contain only code; the mod is built on each player's
-  machine from their own dump.
+  tool's output (`out/`). The repository and its GitHub releases contain only code; the mod is built on each player's
+  machine from their own dump. The one exception is the ready-to-use file on Nexus Mods, built by the maintainer
+  outside the repository (`release/ready.ps1`).
 - Tests that need the game read it from `BB_GAME_DIR` or `local.settings.json` and are skipped without it, so CI
   never needs game files.
 - **Security issues are reported privately**, never in a public issue: see [SECURITY.md](SECURITY.md).
@@ -52,5 +53,8 @@ Declaring a version publishes it: no tag to push by hand.
    attestation ([SECURITY.md](SECURITY.md#verify-a-release)) and the CHANGELOG section as notes. A version already
    tagged is skipped, so every other push to `main` publishes nothing.
 3. Its `nexus` job then adds that same zip, byte for byte, as a new version of the Nexus Mods file declared in
-   `release/nexus.json`, with the CHANGELOG bullets as its changelog. A version already on Nexus is not sent again.
-   See [docs/nexus/README.md](docs/nexus/README.md#publication-automatique).
+   `release/nexus.json` (`tool`), with the CHANGELOG bullets as its changelog. A version already on Nexus is not sent
+   again. See [docs/nexus/README.md](docs/nexus/README.md#publication-automatique).
+4. The maintainer then builds the mod ready to use for patch 1.09 from that release (`release/ready.ps1`) and adds it
+   to the Nexus file `ready`: CI has no game files. See
+   [docs/nexus/README.md](docs/nexus/README.md#fichier-prêt-à-lemploi).

@@ -12,7 +12,8 @@
 | **Fichier généré** | `param/gameparam/gameparam.parambnd.dcx` |
 | **Objets** | 19 par défaut, 69 acceptés |
 | **Outil** | `bb-auto-refill`, exécutable Windows x64 autonome, hors ligne, compilé avec .NET 10 |
-| **Fichiers du jeu distribués** | aucun : le mod est généré depuis ton propre dump |
+| **Téléchargements** | prêt à l'emploi pour la version 1.09 ([Nexus Mods](https://www.nexusmods.com/bloodborne/mods/856?tab=files)), ou l'outil qui le génère depuis ton propre dump |
+| **Fichiers du jeu distribués** | aucun sur GitHub ; seul le fichier prêt à l'emploi de Nexus Mods porte le fichier modifié |
 
 **Sommaire** — [Principe](#principe) · [Prérequis](#prérequis) · [Installation](#installation) ·
 [Ligne de commande](#ligne-de-commande) · [Configuration](#configuration) · [Compatibilité](#compatibilité) ·
@@ -59,13 +60,30 @@ assez.
 
 ## Prérequis
 
-- Ton propre dump de Bloodborne (CUSA03173 : le dossier qui contient `eboot.bin` et `dvdroot_ps4`), version 1.09
-  conseillée.
-- **bbport** ou **shadPS4**.
-- Windows pour la version prête à l'emploi. Autres systèmes : compiler depuis les sources (voir
+- **bbport** ou **shadPS4**, qui lance Bloodborne CUSA03173.
+- Prêt à l'emploi : version 1.09.
+- Outil : ton propre dump de Bloodborne (le dossier qui contient `eboot.bin` et `dvdroot_ps4`), version 1.09
+  conseillée, et Windows pour la release. Autres systèmes : compiler depuis les sources (voir
   [Développement](#développement)).
 
 ## Installation
+
+### Prêt à l'emploi
+
+Le fichier Nexus Mods `bb-auto-refill-<version>-ready-1.09.zip` contient un dossier, `AutoRefillFromStorage` : le mod
+tel que bbport le charge (`dvdroot_ps4\param\gameparam\gameparam.parambnd.dcx`), le manifeste de l'outil et un
+README. Il est construit depuis la version 1.09 avec les objets par défaut, par l'outil de la release elle-même
+([`release/ready.ps1`](../release/ready.ps1)).
+
+- **bbport** : l'extraire dans `mods`, pour obtenir `mods\AutoRefillFromStorage\dvdroot_ps4`.
+- **shadPS4** : copier `dvdroot_ps4` et `auto-refill-from-storage.manifest.json` dans `<jeu>-mods`, à côté du dossier
+  du jeu.
+
+Relancer le jeu. Pour le retirer : supprimer `mods\AutoRefillFromStorage` (bbport), ou le `.dcx` et le manifeste de
+`<jeu>-mods` (shadPS4). Le manifeste est celui de l'outil : `install` remplace ce mod et `uninstall` le retire, vérifié
+par hash comme un mod construit par l'outil.
+
+### Avec l'outil
 
 1. Télécharger `bb-auto-refill-<version>-win-x64.zip` depuis la
    [dernière release](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/releases/latest) (ou
@@ -184,12 +202,13 @@ Depuis un clone, l'outil trouve `config/` et `local.settings.json` à la racine 
 | `lib/bloodborne-formats` | Sous-module ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)) : lecture et écriture des formats du jeu, DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
 | `src/AutoRefill` | L'outil du mod (`bb-auto-refill`) : patch, assemblage, déploiement bbport et shadPS4. |
 | `src/Bloodborne.Dump` | Extraction de données de référence depuis un dump (`bb-dump`). |
-| `release/` | Assemblage de la release (`package.ps1`), fichiers livrés à côté de l'exécutable et publication sur Nexus Mods (`nexus/`, `nexus.json`). |
+| `release/` | Assemblage de la release (`package.ps1`), fichiers livrés à côté de l'exécutable, mod prêt à l'emploi pour Nexus Mods (`ready.ps1`, `ready/`) et publication sur Nexus Mods (`nexus/`, `nexus.json`). |
 | `docs/` | Cette fiche, illustrations et leurs sources, page Nexus Mods. |
 
 `release/package.ps1` produit l'archive Windows autonome dans `artifacts/`. Une nouvelle `<Version>` de
 `Directory.Build.props` arrivée sur `main` est publiée en release GitHub une fois la CI passée, puis ajoutée sur Nexus
-Mods. Voir
+Mods. `release/ready.ps1` construit ensuite, sur le poste du mainteneur, le mod prêt à l'emploi pour la version 1.09
+depuis cette release, pour son propre fichier Nexus Mods. Voir
 [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Remerciements
@@ -201,9 +220,10 @@ ne dépend d'aucune bibliothèque de modding tierce.
 ## Mentions légales
 
 Projet de fan non officiel, sans lien avec FromSoftware ni Sony Interactive Entertainment, ni approuvé par eux.
-Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et ses releases ne contiennent **aucun fichier du
-jeu** : le mod est généré sur ta machine depuis ta propre copie du jeu. Les fichiers générés (`out/`, `*.dcx`)
-contiennent des données de FromSoftware : ne pas les redistribuer.
+Bloodborne est une marque de Sony Interactive Entertainment. Ce dépôt et ses releases GitHub ne contiennent **aucun
+fichier du jeu** : l'outil génère le mod sur ta machine depuis ta propre copie du jeu. Seule la page Nexus Mods propose
+aussi le mod déjà construit pour la version 1.09. Les fichiers générés (`out/`, `*.dcx`) contiennent des données de
+FromSoftware : ne pas les redistribuer.
 
 Code sous [licence MIT](../LICENSE). Les illustrations de `docs/images` montrent des images du jeu © FromSoftware / Sony
 Interactive Entertainment, via bloodborne-wiki.com, et le logo Bloodborne Legendary Run appartient à son projet : ni

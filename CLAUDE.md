@@ -6,11 +6,13 @@ Voir `README.md`.
 - Modding Bloodborne : skill `bloodborne-modding` (`.claude/skills/`) et base de connaissance `kb/` — locaux,
   gitignorés. Consigner chaque fait nouveau dans `kb/` (marqué [vérifié] ou [hypothèse]) et chaque mod dans
   `kb/journal/`.
-- Ne jamais versionner de fichier du jeu ni de sortie générée (`out/`). Lecture seule sur le dump et sur bbport,
-  hors création de notre dossier de mod.
+- Ne jamais versionner de fichier du jeu ni de sortie générée (`out/`, `artifacts/`). Lecture seule sur le dump et sur
+  bbport, hors création de notre dossier de mod.
 - Après modification : `dotnet build BloodborneAutoRefill.slnx` (warnings = erreurs) et `dotnet test BloodborneAutoRefill.slnx`.
   Pour le publieur Nexus (`release/nexus`) : `python -m unittest discover --start-directory release/tests --top-level-directory .`
   et `python -m release.nexus check --version <version>`.
+- Fichier Nexus prêt à l'emploi (mod construit pour la 1.09) : `.\release\ready.ps1 -Version <version> -Game <dump>`
+  sur le poste, une fois la release GitHub publiée par la CI ; jamais en CI. Voir `docs/nexus/README.md`.
 
 ## commit
 
