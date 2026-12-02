@@ -23,6 +23,6 @@ Carte `chemin → scope` (Conventional Commits en français). Les tests prennent
 | `src/AutoRefill/` (autres fichiers), `tests/AutoRefill.Tests/**` | `cli` |
 | `src/Bloodborne.Dump/**` | `dump` |
 | `release/**` | `release` |
-| `README*.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `docs/**` | `docs` |
-| `.github/workflows/**` | `ci` (sans scope) |
-| `*.slnx`, `Directory.*.props`, `global.json`, `.gitignore`, `.gitattributes`, `local.settings.example.json`, `LICENSE`, `.github/ISSUE_TEMPLATE/**` | `build` / `chore` (sans scope) |
+| `README*.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CLAUDE.md`, `docs/**` | `docs` |
+| `.github/workflows/**`, `.github/dependabot.yml` | `ci` (sans scope) |
+| `*.slnx`, `Directory.*.props`, `global.json`, `nuget.config`, `.gitignore`, `.gitattributes`, `local.settings.example.json`, `LICENSE`, `.github/ISSUE_TEMPLATE/**` | `build` / `chore` (sans scope) |
