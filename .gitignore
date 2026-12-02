@@ -1,0 +1,25 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+TestResults/
+
+# Archives de release (release/package.ps1)
+artifacts/
+
+# Mod généré : c'est l'archive de params complète du jeu, jamais versionnée ni redistribuée
+out/
+
+# Réglages de cette machine
+local.settings.json
+.claude/settings.local.json
+
+# Captures et icônes du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) : voir docs/images/CREDITS.md
+docs/images/src/captures/
+
+# Base de connaissance et skill de modding Bloodborne : locales, contiennent des données extraites du jeu
+kb/
+.claude/skills/bloodborne-modding/

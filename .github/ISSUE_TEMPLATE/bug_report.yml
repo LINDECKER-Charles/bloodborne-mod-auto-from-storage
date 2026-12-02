@@ -1,0 +1,44 @@
+name: Bug report
+description: The tool fails, or the mod does not behave as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never attach game files or the files the tool generates (`*.dcx`): they contain FromSoftware data.
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where do you play?
+      options:
+        - bbport
+        - shadPS4
+        - both
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Tool version (`bb-auto-refill --version`), game patch, bbport or shadPS4 version.
+      placeholder: bb-auto-refill 1.0.0, Bloodborne 1.09, bbport …
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For an in-game issue, say which moment (lamp, death, travel to the Dream) and which item.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Console output
+      description: The full output of the command or `.cmd` file you ran. Replace personal folder names if you wish.
+      render: text
+  - type: input
+    id: other-mods
+    attributes:
+      label: Other mods installed
+      description: Especially mods that replace params (`gameparam.parambnd.dcx`).

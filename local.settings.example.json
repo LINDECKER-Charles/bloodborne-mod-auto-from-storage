@@ -1,0 +1,10 @@
+{
+  // Copier en local.settings.json (non versionné) et adapter. Chaque valeur peut être passée en ligne de commande.
+  // Dossier du jeu dumpé (contient eboot.bin et dvdroot_ps4), celui que bbport lance.
+  "gameDir": "D:\\Jeux\\Bloodborne\\CUSA03173",
+  // Dossier de bbport (contient Bloodborne.exe et mods\).
+  "bbportDir": "D:\\Jeux\\bbport",
+  // Dossier du jeu lancé par shadPS4 (requis pour install/uninstall shadps4 ; jamais déduit de gameDir, que bbport
+  // lit aussi via <jeu>-mods).
+  "shadps4GameDir": null
+}
