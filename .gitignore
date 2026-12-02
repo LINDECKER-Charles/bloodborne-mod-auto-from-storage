@@ -23,3 +23,6 @@ docs/images/src/captures/
 # Base de connaissance et skill de modding Bloodborne : locales, contiennent des données extraites du jeu
 kb/
 .claude/skills/bloodborne-modding/
+
+# Python (release/nexus)
+__pycache__/
