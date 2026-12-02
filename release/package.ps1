@@ -7,14 +7,9 @@
 .DESCRIPTION
     The archive holds the tool only. It refuses to package any game file: the mod is generated on the player's
     machine, from their own dump.
-
-.PARAMETER ExpectedVersion
-    Fails unless the project version (Directory.Build.props) is this one; the release workflow passes the tag.
 #>
 [CmdletBinding()]
-param(
-    [string] $ExpectedVersion
-)
+param()
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -25,9 +20,6 @@ $runtime = 'win-x64'
 
 $version = (& dotnet msbuild $project -getProperty:Version -nologo | Out-String).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Version introuvable dans $project." }
-if ($ExpectedVersion -and $ExpectedVersion -ne $version) {
-    throw "Version du projet $version, attendue $ExpectedVersion : aligner <Version> de Directory.Build.props sur le tag."
-}
 
 $artifacts = Join-Path $root 'artifacts'
 $stage = Join-Path $artifacts 'bb-auto-refill'
