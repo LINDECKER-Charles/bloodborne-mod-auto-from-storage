@@ -88,6 +88,64 @@ du jeu (© FromSoftware / SIE, via bloodborne-wiki.com) ne sont pas versionnées
 
 - Ajouter l'URL Nexus aux README (étape « Extract » / « Extraire », à côté de la dernière release), aux fiches
   techniques (`docs/TECHNICAL*.md`, section *Install* / *Installation*) et à la release GitHub.
-- Mise à jour : nouvelle version dans `Directory.Build.props` et `CHANGELOG.md`, poussée sur `main` (la CI publie la
-  release), puis sur Nexus *Upload file* avec
-  la même catégorie *Main Files* et l'ancien fichier passé en *Old versions*.
+- Mise à jour : nouvelle version dans `Directory.Build.props` et `CHANGELOG.md`, poussée sur `main`. La CI publie la
+  release GitHub puis l'ajoute sur Nexus (section suivante) : plus d'envoi à la main.
+
+## Publication automatique
+
+Page : <https://www.nexusmods.com/bloodborne/mods/856>. Le job **Nexus Mods** (`nexus`) de `.github/workflows/ci.yml`
+suit le job `release` sur chaque push sur `main` et ajoute la version de `Directory.Build.props` au fichier principal
+déclaré dans `release/nexus.json`.
+
+### Ce qui part
+
+| Champ Nexus | Valeur |
+|---|---|
+| Archive | L'asset `bb-auto-refill-<version>-win-x64.zip` de la release GitHub `v<version>`, à l'octet près, après `gh attestation verify` : l'attestation de `SECURITY.md` vaut aussi pour la copie Nexus. Jamais l'artefact du run : un push ultérieur reconstruit d'autres octets. |
+| `version` | La version seule (`1.2.0`) : la clé qui dit si elle est déjà sur Nexus |
+| `name` | `displayName` de `release/nexus.json` : `bb-auto-refill {version} (Windows)` |
+| `description` | `file-description.txt`, 255 caractères au plus |
+| `file_category` | `main` |
+| `archive_existing_file` | `true` : la version précédente passe aux archives |
+| `update_mod_version` | `true` : la version affichée par la page suit |
+| `allow_mod_manager_download` | Repris de la dernière version déposée (désactivé aujourd'hui) |
+
+Le changelog Nexus reprend une ligne par puce de `CHANGELOG.md` (titres et paragraphes exclus, Markdown réduit au
+texte) pour chaque version parue depuis la plus haute version X.Y.Z du fichier Nexus, la plus récente d'abord ; faute
+d'une telle version, celle envoyée seule. Il ne s'ajoute qu'à une version qui n'en a pas encore : l'API ne fait
+qu'ajouter.
+
+### Le job
+
+1. Lit les versions du fichier. Si la version y est déjà (reprise, push ultérieur, envoi à la main), rien ne part.
+2. Sinon envoie l'archive en plusieurs parties (adresses présignées, la clé d'API n'y part jamais), attend qu'elle soit
+   disponible (dix minutes au plus), crée la version puis la relit : elle doit peser exactement l'archive.
+3. Ajoute le changelog s'il manque.
+4. Dit l'état de l'analyse antivirus. Une **quarantaine** est un avertissement, pas un échec : l'exécutable seul suffit
+   souvent à la déclencher, et seul le support de Nexus la lève. La version précédente passant aux archives, la page
+   n'offre alors qu'un fichier en quarantaine jusqu'à la levée.
+
+Le job est idempotent : un échec se rattrape au push suivant sur `main`, ou en relançant le job. Chaque PR vérifie hors
+ligne la fiche, le nom et le changelog de sa version (`python -m release.nexus check`) : une version que Nexus
+refuserait échoue avant `main`. Le code (`release/nexus/`) est repris de l'édition autonome de Bloodborne Legendary
+Run, éprouvé contre l'API v3, et n'emploie que la bibliothèque standard de Python.
+
+### Activer
+
+`modId` et `fileId` de `release/nexus.json` sont les identifiants de l'onglet *Advanced* du fichier (Manage → Files →
+⋮ → Advanced) ; `modId` n'est pas le numéro de l'URL.
+
+1. Environnement GitHub `nexus-mods`, réservé à la branche `main`, sans relecteurs requis (une approbation en attente
+   bloquerait la publication).
+2. Secret `NEXUS_API_KEY` de cet environnement : la clé d'API personnelle du compte qui gère la page (réglages du
+   compte Nexus), passée sur l'entrée standard, jamais en argument :
+   `gh secret set NEXUS_API_KEY --env nexus-mods --repo LINDECKER-Charles/bloodborne-mod-auto-from-storage`.
+
+3. Variable de dépôt `NEXUS_PUBLISH=true`. Vide ou toute autre valeur : le job ne tourne pas.
+
+### Limites
+
+- Republier sous la même version ne rafraîchit pas Nexus : relever `<Version>`.
+- La description de la page, son résumé et ses images ne sont pas gérés : seuls le fichier et son changelog suivent.
+- Une version éditée à la main sur Nexus doit garder la forme exacte de `Directory.Build.props` (`1.0.0`, pas `1`),
+  sinon le job la renvoie.
