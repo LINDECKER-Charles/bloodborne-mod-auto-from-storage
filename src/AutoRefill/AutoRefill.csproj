@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>bb-auto-refill</AssemblyName>
+    <RootNamespace>AutoRefill</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Bloodborne.Formats\Bloodborne.Formats.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AutoRefill.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The shipped item list doubles as the built-in defaults, used when the player's copy is absent. -->
+    <EmbeddedResource Include="..\..\config\auto-refill-items.json" LogicalName="auto-refill-items.json" />
+  </ItemGroup>
+</Project>
