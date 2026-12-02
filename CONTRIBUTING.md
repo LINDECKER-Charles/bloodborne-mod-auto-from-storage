@@ -25,6 +25,13 @@ dotnet test BloodborneAutoRefill.slnx
 
 To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test BloodborneAutoRefill.slnx`.
 
+The Nexus Mods publisher (`release/nexus`) needs Python 3.13 and nothing else:
+
+```sh
+python -m unittest discover --start-directory release/tests --top-level-directory .
+python -m release.nexus check --version <version>   # offline
+```
+
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, one coherent change per
@@ -44,4 +51,6 @@ Declaring a version publishes it: no tag to push by hand.
    `v<version>` on it and publishes the GitHub release: the zip that run tested, its SHA-256, a signed build provenance
    attestation ([SECURITY.md](SECURITY.md#verify-a-release)) and the CHANGELOG section as notes. A version already
    tagged is skipped, so every other push to `main` publishes nothing.
-3. Upload the same zip to Nexus Mods (`docs/nexus/`).
+3. Its `nexus` job then adds that same zip, byte for byte, as a new version of the Nexus Mods file declared in
+   `release/nexus.json`, with the CHANGELOG bullets as its changelog. A version already on Nexus is not sent again.
+   See [docs/nexus/README.md](docs/nexus/README.md#publication-automatique).

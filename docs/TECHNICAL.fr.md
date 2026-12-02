@@ -184,11 +184,12 @@ Depuis un clone, l'outil trouve `config/` et `local.settings.json` à la racine 
 | `lib/bloodborne-formats` | Sous-module ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)) : lecture et écriture des formats du jeu, DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
 | `src/AutoRefill` | L'outil du mod (`bb-auto-refill`) : patch, assemblage, déploiement bbport et shadPS4. |
 | `src/Bloodborne.Dump` | Extraction de données de référence depuis un dump (`bb-dump`). |
-| `release/` | Assemblage de la release (`package.ps1`) et fichiers livrés à côté de l'exécutable. |
+| `release/` | Assemblage de la release (`package.ps1`), fichiers livrés à côté de l'exécutable et publication sur Nexus Mods (`nexus/`, `nexus.json`). |
 | `docs/` | Cette fiche, illustrations et leurs sources, page Nexus Mods. |
 
 `release/package.ps1` produit l'archive Windows autonome dans `artifacts/`. Une nouvelle `<Version>` de
-`Directory.Build.props` arrivée sur `main` est publiée en release GitHub une fois la CI passée. Voir
+`Directory.Build.props` arrivée sur `main` est publiée en release GitHub une fois la CI passée, puis ajoutée sur Nexus
+Mods. Voir
 [CONTRIBUTING.md](../CONTRIBUTING.md#releases).
 
 ## Remerciements

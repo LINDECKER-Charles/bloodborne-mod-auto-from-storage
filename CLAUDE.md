@@ -9,6 +9,8 @@ Voir `README.md`.
 - Ne jamais versionner de fichier du jeu ni de sortie générée (`out/`). Lecture seule sur le dump et sur bbport,
   hors création de notre dossier de mod.
 - Après modification : `dotnet build BloodborneAutoRefill.slnx` (warnings = erreurs) et `dotnet test BloodborneAutoRefill.slnx`.
+  Pour le publieur Nexus (`release/nexus`) : `python -m unittest discover --start-directory release/tests --top-level-directory .`
+  et `python -m release.nexus check --version <version>`.
 
 ## commit
 

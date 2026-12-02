@@ -49,8 +49,11 @@ It works on any copy of the archive, Nexus Mods included, as long as it is byte-
 - **Dependencies**: Dependabot alerts and security updates, and weekly version updates for NuGet packages and GitHub
   Actions (`.github/dependabot.yml`). The build fails on any NuGet package with a known vulnerability, direct or
   transitive (NuGet audit, warnings as errors). Packages come from nuget.org only (`nuget.config`).
-- **Code**: CodeQL analyses the C# code and the workflows on every push and pull request, and weekly.
+- **Code**: CodeQL analyses the C# code, the Nexus Mods publisher (Python) and the workflows on every push and pull
+  request, and weekly.
 - **Pipeline**: actions pinned by commit SHA, read-only tokens by default, no credentials left in the checkout. The
   release is built with a read-only token; only the publishing job, which runs none of the repository's code, can
-  write and sign.
-- **Secrets**: the tool needs none and the repository holds none; secret scanning with push protection is on.
+  write and sign. The Nexus Mods job uploads the release asset only after checking its attestation, with a read-only
+  token and the Nexus key alone; its publisher uses the Python standard library only.
+- **Secrets**: the tool needs none. The repository holds one, the Nexus Mods API key, in the `nexus-mods` environment
+  that only `main` can use; secret scanning with push protection is on.
