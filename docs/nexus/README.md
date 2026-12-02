@@ -88,6 +88,11 @@ Ordre conseillé ; `cover.png` en image principale (vignette des listes, recadr�
 4. `items.png` — les 19 objets par défaut et leur maximum transportable.
 5. `install.png` — les deux façons d'installer : prêt à l'emploi, outil.
 
+`legendary-run.png` n'entre pas dans la galerie : elle illustre la section *My other mods and projects*, en bas de
+`description.bbcode`, et mène à la page de téléchargement du site de Bloodborne Legendary Run
+(<https://bloodborne-legendary-run.com/en/download>) ; la puce renvoie à sa page Nexus (mod 833). Un nouveau projet
+y ajoute sa planche et sa puce.
+
 Emplacements à compléter avec **tes propres captures en jeu** (rien n'est simulé ici) : inventaire avant/après un
 repos à la lanterne (ex. Papier de feu 2 → 10), page « Mods & patches » de bbport avec `AutoRefillFromStorage` actif,
 fenêtre de `install-bbport.cmd` après installation (masquer les chemins personnels : la ligne `Source :` affiche le

@@ -16,6 +16,7 @@ wiki page that shows it.
 | `workshop-desk.png` | https://www.bloodborne-wiki.com/2024/08/hunters-dream-gallery.html |
 | `dream-moon.png` | https://www.bloodborne-wiki.com/2024/08/hunters-dream-gallery.html |
 | `dream-workshop.png` | https://www.bloodborne-wiki.com/2015/03/dream-refuge.html |
+| `grand-cathedral.png` | https://www.bloodborne-wiki.com/2018/03/distant-views.html |
 | `lamp.jpg` | https://www.bloodborne-wiki.com/2015/03/messengers.html |
 | `storage-icon.png` | https://www.bloodborne-wiki.com/2017/05/menu-icons.html |
 | `inventory-icon.png` | https://www.bloodborne-wiki.com/2017/05/menu-icons.html |
@@ -43,6 +44,17 @@ wiki page that shows it.
 
 `blr-logo.png` is the logo of [Bloodborne Legendary Run](https://bloodborne-legendary-run.com), the project this
 mod belongs to. It is not covered by the MIT license of the code.
+
+## Bloodborne Legendary Run captures
+
+`legendary-run.png` presents the desktop app of Bloodborne Legendary Run with two of its own captures, published on
+its site. They show game icons (© FromSoftware / Sony Interactive Entertainment) and are not versioned either: save
+them under `src/captures/` with the name below.
+
+| File | Source |
+|---|---|
+| `blr/desktop.jpg` | https://bloodborne-legendary-run.com/assets/download/desktop-preview-en.jpg |
+| `blr/hud.webp` | https://bloodborne-legendary-run.com/assets/landing/pc/hud-en.webp |
 
 ## Design
 
