@@ -168,7 +168,8 @@ params. Sous shadPS4, `install shadps4 --base <fichier> --force` remplace le fic
 
 ## Développement
 
-SDK .NET 10 ou plus récent.
+SDK .NET 10 ou plus récent, et le sous-module des formats : cloner avec `--recurse-submodules` (ou
+`git submodule update --init`).
 
 ```sh
 dotnet build BloodborneAutoRefill.slnx
@@ -180,7 +181,7 @@ Depuis un clone, l'outil trouve `config/` et `local.settings.json` à la racine 
 
 | Dossier | Contenu |
 |---|---|
-| `src/Bloodborne.Formats` | Lecture et écriture des formats du jeu : DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
+| `lib/bloodborne-formats` | Sous-module ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)) : lecture et écriture des formats du jeu, DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
 | `src/AutoRefill` | L'outil du mod (`bb-auto-refill`) : patch, assemblage, déploiement bbport et shadPS4. |
 | `src/Bloodborne.Dump` | Extraction de données de référence depuis un dump (`bb-dump`). |
 | `release/` | Assemblage de la release (`package.ps1`) et fichiers livrés à côté de l'exécutable. |

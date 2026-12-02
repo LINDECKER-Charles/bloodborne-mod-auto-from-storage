@@ -33,9 +33,9 @@ fixes. There are no backports.
 
 ## Verify a release
 
-The executable is not code-signed. Each release archive comes with its SHA-256 (`*.zip.sha256`) and, from the first
-release after 1.0.0, a signed [build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations)
-proving it was built by this repository's release workflow from the tagged commit. With the
+The executable is not code-signed. Each release archive comes with its SHA-256 (`*.zip.sha256`) and a signed
+[build provenance attestation](https://docs.github.com/actions/security-for-github-actions/using-artifact-attestations)
+proving it was built by this repository's `CI` workflow from the tagged commit. With the
 [GitHub CLI](https://cli.github.com/):
 
 ```sh

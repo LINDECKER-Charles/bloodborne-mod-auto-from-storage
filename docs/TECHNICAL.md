@@ -160,7 +160,8 @@ mod's remaining files stay active. `install` warns about other mods that replace
 
 ## Development
 
-Requires the .NET 10 SDK or newer.
+Requires the .NET 10 SDK or newer, and the formats submodule: clone with `--recurse-submodules` (or
+`git submodule update --init`).
 
 ```sh
 dotnet build BloodborneAutoRefill.slnx
@@ -172,7 +173,7 @@ From a clone, the tool finds `config/` and `local.settings.json` at the reposito
 
 | Folder | Content |
 |---|---|
-| `src/Bloodborne.Formats` | Reading and writing the game's formats: DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
+| `lib/bloodborne-formats` | Submodule ([bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)): reading and writing the game's formats, DCX, BND4, PARAMDEF, PARAM, FMG, EMEVD. |
 | `src/AutoRefill` | The mod tool (`bb-auto-refill`): patching, packaging, bbport and shadPS4 deployment. |
 | `src/Bloodborne.Dump` | Extraction of reference data from a dump (`bb-dump`). |
 | `release/` | Release packaging (`package.ps1`) and the files shipped next to the executable. |

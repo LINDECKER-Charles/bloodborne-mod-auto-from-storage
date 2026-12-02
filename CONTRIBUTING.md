@@ -14,7 +14,9 @@ the default list.
 
 ## Build and test
 
-Requires the .NET 10 SDK or newer.
+Requires the .NET 10 SDK or newer. The game formats library is a git submodule (`lib/bloodborne-formats`, repository
+[bloodborne-formats](https://github.com/LINDECKER-Charles/bloodborne-formats)): clone with `--recurse-submodules`, or
+run `git submodule update --init` in an existing clone.
 
 ```sh
 dotnet build BloodborneAutoRefill.slnx   # warnings are errors
@@ -26,10 +28,11 @@ To run the tests against your own dump: `BB_GAME_DIR=<game folder> dotnet test B
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, one coherent change per
-commit. The history is written in French; English is fine too. The scope names the area touched: `formats`
-(`src/Bloodborne.Formats`), `patch` (`src/AutoRefill/Patching`, `config`), `package` (`src/AutoRefill/Packaging`),
-`deploy` (`src/AutoRefill/Deployment`), `cli` (rest of `src/AutoRefill`), `dump`, `release`, `docs`. Tests take the
-scope of the code they test; CI and build files take none.
+commit. The history is written in French; English is fine too. The scope names the area touched: `patch`
+(`src/AutoRefill/Patching`, `config`), `package` (`src/AutoRefill/Packaging`), `deploy` (`src/AutoRefill/Deployment`),
+`cli` (rest of `src/AutoRefill`), `dump`, `release`, `docs`. Tests take the scope of the code they test; CI and build
+files take none, and moving the `lib/bloodborne-formats` submodule is `build(deps)`. Changes to the formats themselves
+go to the bloodborne-formats repository.
 
 ## Releases
 
