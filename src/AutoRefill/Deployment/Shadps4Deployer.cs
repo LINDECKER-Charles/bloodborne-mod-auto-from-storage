@@ -9,7 +9,7 @@ namespace AutoRefill.Deployment;
 /// </summary>
 internal static class Shadps4Deployer
 {
-    public static DeploymentResult Install(BuiltMod mod, GameInstall game, bool force)
+    public static DeploymentResult Install(BuiltMod mod, GameInstall game, BbportLauncherSettings launcher, bool force)
     {
         var previous = ModManifest.TryLoad(ModLayout.Manifest(game.ModsRoot));
         foreach (var file in mod.Manifest.Files)
@@ -38,7 +38,7 @@ internal static class Shadps4Deployer
         }
 
         mod.Manifest.Save(ModLayout.Manifest(game.ModsRoot));
-        return new DeploymentResult(game.ModsRoot, []);
+        return new DeploymentResult(game.ModsRoot, Warnings(game, launcher));
     }
 
     public static DeploymentResult Uninstall(GameInstall game)
@@ -69,6 +69,12 @@ internal static class Shadps4Deployer
         RemoveEmptyFolders(game.ModsRoot, game.ModsRoot);
         return new DeploymentResult(game.ModsRoot, []);
     }
+
+    /// <summary>bbport loads <c>&lt;game&gt;-mods</c> too: on the game its launcher plays, the mod is active in bbport as well.</summary>
+    private static List<string> Warnings(GameInstall game, BbportLauncherSettings launcher) =>
+        launcher.GameDir is { } played && FolderPath.Same(played, game.Root)
+            ? [$"bbport joue aussi ce jeu et charge {game.ModsRoot} : le mod y est actif aussi, et seul « uninstall shadps4 » le retire."]
+            : [];
 
     private static bool IsOurs(ModManifest? manifest, string gamePath, string path) =>
         manifest?.FileFor(gamePath) is { } file && File.Exists(path)

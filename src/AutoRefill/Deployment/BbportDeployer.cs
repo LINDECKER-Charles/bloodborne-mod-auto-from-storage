@@ -53,7 +53,7 @@ internal static class BbportDeployer
 
     private static string Target(string bbportDir, BbportLauncherSettings launcher)
     {
-        if (!File.Exists(Path.Combine(bbportDir, "Bloodborne.exe")) || !File.Exists(Path.Combine(bbportDir, "scripts", "mods.py")))
+        if (!BbportLocator.IsBbport(bbportDir))
         {
             throw new ModException($"{bbportDir} n'est pas un dossier bbport (Bloodborne.exe et scripts\\mods.py attendus).");
         }

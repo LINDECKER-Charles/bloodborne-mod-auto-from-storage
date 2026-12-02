@@ -19,12 +19,12 @@ public sealed class DeploymentTests : IDisposable
     {
         var game = Game();
 
-        var installed = Shadps4Deployer.Install(Mod([1, 2, 3], extra: [8]), game, force: false);
+        var installed = Shadps4Deployer.Install(Mod([1, 2, 3], extra: [8]), game, BbportLauncherSettings.Defaults, force: false);
 
         Assert.Equal(game.ModsRoot, installed.Location);
         Assert.Equal([1, 2, 3], File.ReadAllBytes(ModLayout.DataFile(game.ModsRoot, GamePaths.GameParam)));
         Assert.Equal([8], File.ReadAllBytes(ModLayout.DataFile(game.ModsRoot, ExtraFile)));
-        Shadps4Deployer.Install(Mod([4, 5], extra: [9]), game, force: false); // ours: replaced without --force
+        Shadps4Deployer.Install(Mod([4, 5], extra: [9]), game, BbportLauncherSettings.Defaults, force: false); // ours: replaced without --force
         Assert.Equal([4, 5], File.ReadAllBytes(ModLayout.DataFile(game.ModsRoot, GamePaths.GameParam)));
         Assert.Equal([9], File.ReadAllBytes(ModLayout.DataFile(game.ModsRoot, ExtraFile)));
 
@@ -37,9 +37,9 @@ public sealed class DeploymentTests : IDisposable
     public void Shadps4_install_removes_a_file_the_previous_install_placed_and_this_one_lacks()
     {
         var game = Game();
-        Shadps4Deployer.Install(Mod([1], extra: [8]), game, force: false);
+        Shadps4Deployer.Install(Mod([1], extra: [8]), game, BbportLauncherSettings.Defaults, force: false);
 
-        Shadps4Deployer.Install(Mod([2]), game, force: false);
+        Shadps4Deployer.Install(Mod([2]), game, BbportLauncherSettings.Defaults, force: false);
 
         Assert.False(File.Exists(ModLayout.DataFile(game.ModsRoot, ExtraFile)));
         Assert.False(Directory.Exists(Path.Combine(game.ModsRoot, GamePaths.DataFolder, "event")));
@@ -56,11 +56,11 @@ public sealed class DeploymentTests : IDisposable
         Directory.CreateDirectory(Path.GetDirectoryName(foreign)!);
         File.WriteAllBytes(foreign, [9, 9]);
 
-        Assert.Throws<ModException>(() => Shadps4Deployer.Install(Mod([1], extra: [2]), game, force: false));
+        Assert.Throws<ModException>(() => Shadps4Deployer.Install(Mod([1], extra: [2]), game, BbportLauncherSettings.Defaults, force: false));
         Assert.Throws<ModException>(() => Shadps4Deployer.Uninstall(game));
         Assert.Equal([9, 9], File.ReadAllBytes(foreign));
 
-        Shadps4Deployer.Install(Mod([1], extra: [2]), game, force: true);
+        Shadps4Deployer.Install(Mod([1], extra: [2]), game, BbportLauncherSettings.Defaults, force: true);
         Assert.NotEqual([9, 9], File.ReadAllBytes(foreign));
     }
 
@@ -68,7 +68,7 @@ public sealed class DeploymentTests : IDisposable
     public void Shadps4_uninstall_leaves_everything_when_one_of_its_files_was_replaced()
     {
         var game = Game();
-        Shadps4Deployer.Install(Mod([1], extra: [2]), game, force: false);
+        Shadps4Deployer.Install(Mod([1], extra: [2]), game, BbportLauncherSettings.Defaults, force: false);
         var extra = ModLayout.DataFile(game.ModsRoot, ExtraFile);
         File.WriteAllBytes(extra, [7]);
 
@@ -76,6 +76,18 @@ public sealed class DeploymentTests : IDisposable
 
         Assert.Equal([7], File.ReadAllBytes(extra));
         Assert.True(File.Exists(ModLayout.DataFile(game.ModsRoot, GamePaths.GameParam)));
+    }
+
+    [Fact]
+    public void Shadps4_install_on_the_game_bbport_plays_warns_that_bbport_loads_it_too()
+    {
+        var game = Game();
+        var launcher = BbportLauncherSettings.Defaults with { GameDir = game.Root + Path.DirectorySeparatorChar };
+
+        var installed = Shadps4Deployer.Install(Mod([1]), game, launcher, force: false);
+
+        Assert.Contains(installed.Warnings, w => w.Contains("bbport", StringComparison.Ordinal));
+        Assert.Empty(Shadps4Deployer.Install(Mod([2]), game, BbportLauncherSettings.Defaults, force: false).Warnings);
     }
 
     [Fact]

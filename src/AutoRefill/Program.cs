@@ -5,12 +5,12 @@ using AutoRefill.Listing;
 using AutoRefill.Packaging;
 using Bloodborne.Formats;
 
-var gameOption = new Option<string?>("--game") { Description = "Dossier du jeu dumpé (contient dvdroot_ps4). Défaut : gameDir de local.settings.json, sinon le jeu du launcher bbport." };
+var gameOption = new Option<string?>("--game") { Description = "Dossier du jeu dumpé (contient dvdroot_ps4). Défaut : gameDir de local.settings.json, sinon le jeu du launcher bbport, sinon celui détecté dans shadPS4." };
 var itemsOption = new Option<string?>("--items") { Description = "Liste des objets (défaut : config/auto-refill-items.json)." };
 var baseOption = new Option<string?>("--base") { Description = "gameparam.parambnd.dcx d'un autre mod à prendre comme base, pour cumuler les deux." };
 var outOption = new Option<string?>("--out") { Description = "Dossier de sortie (défaut : out/)." };
 var allOption = new Option<bool>("--all") { Description = "Lister tous les objets, pas seulement les candidats." };
-var dirOption = new Option<string?>("--dir") { Description = "bbport : son dossier (défaut : bbportDir). shadPS4 : le dossier du jeu (défaut : shadps4GameDir)." };
+var dirOption = new Option<string?>("--dir") { Description = "bbport : son dossier (défaut : bbportDir, sinon détecté près du jeu de son launcher). shadPS4 : le dossier du jeu (défaut : shadps4GameDir, sinon détecté dans ses dossiers de jeux)." };
 var forceOption = new Option<bool>("--force") { Description = "Remplacer un fichier qui n'a pas été posé par cet outil." };
 var targetArgument = new Argument<InstallTarget>("cible") { Description = "bbport ou shadps4." };
 var referenceFileOption = new Option<string?>("--out") { Description = "Fichier à écrire (défaut : config/README.txt)." };
@@ -82,15 +82,16 @@ return root.Parse(args).Invoke();
 
 static DeploymentResult InstallBbport(Context context, string? dir, string? gameDir, string? baseFile, bool force)
 {
+    var bbportDir = context.BbportDir(dir);
     var game = context.Game(gameDir);
-    return BbportDeployer.Install(context.Build(game, baseFile, null), context.BbportDir(dir), context.Launcher, game, force);
+    return BbportDeployer.Install(context.Build(game, baseFile, null), bbportDir, context.Launcher, game, force);
 }
 
 static DeploymentResult InstallShadps4(Context context, string? dir, string? gameDir, string? baseFile, bool force)
 {
     var overlayGame = GameInstall.Open(context.Shadps4GameDir(dir));
     var sourceGame = gameDir is null ? overlayGame : GameInstall.Open(gameDir);
-    return Shadps4Deployer.Install(context.Build(sourceGame, baseFile, null), overlayGame, force);
+    return Shadps4Deployer.Install(context.Build(sourceGame, baseFile, null), overlayGame, context.Launcher, force);
 }
 
 static void PrintWarnings(DeploymentResult deployment)
