@@ -10,6 +10,7 @@ the default list.
   machine from their own dump.
 - Tests that need the game read it from `BB_GAME_DIR` or `local.settings.json` and are skipped without it, so CI
   never needs game files.
+- **Security issues are reported privately**, never in a public issue: see [SECURITY.md](SECURITY.md).
 
 ## Build and test
 
@@ -37,6 +38,7 @@ Declaring a version publishes it: no tag to push by hand.
 1. Set `<Version>` in `Directory.Build.props` and add its `## [<version>] - <date>` section to `CHANGELOG.md`, in the
    same change. CI fails a version without its section (`release/notes.ps1`).
 2. Merge to `main`. Once the `CI` workflow has built, tested and packaged that commit, its `release` job tags
-   `v<version>` on it and publishes the GitHub release: the zip that run tested, its SHA-256, and the CHANGELOG section
-   as notes. A version already tagged is skipped, so every other push to `main` publishes nothing.
+   `v<version>` on it and publishes the GitHub release: the zip that run tested, its SHA-256, a signed build provenance
+   attestation ([SECURITY.md](SECURITY.md#verify-a-release)) and the CHANGELOG section as notes. A version already
+   tagged is skipped, so every other push to `main` publishes nothing.
 3. Upload the same zip to Nexus Mods (`docs/nexus/`).

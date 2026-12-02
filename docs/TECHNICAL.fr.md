@@ -94,7 +94,8 @@ Rien trouvé, ou plusieurs candidats : l'outil s'arrête et dit où il a cherch�
 Un shadPS4 portable (`user` à côté de son exécutable) ou ancien (réglages dans `config.toml`) n'est pas lu.
 
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
-> Actions et ne se connecte jamais à internet.
+> Actions et ne se connecte jamais à internet. Pour vérifier qu'un téléchargement est bien ce build :
+> [Verify a release](../SECURITY.md#verify-a-release) (en anglais).
 
 Pour désinstaller : pareil avec `uninstall-bbport.cmd` ou `uninstall-shadps4.cmd`. Seuls les fichiers posés par
 l'outil (vérifiés par hash) sont retirés, et le jeu retrouve son comportement d'origine.

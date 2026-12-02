@@ -11,4 +11,12 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
+  <PropertyGroup Label="NuGet audit">
+    <!-- Any known vulnerability, direct or transitive, fails the build (warnings are errors), whatever the SDK default. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <!-- NU1900: vulnerability data unreachable. An outage of the feed warns instead of blocking a release. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1900</WarningsNotAsErrors>
+  </PropertyGroup>
 </Project>
