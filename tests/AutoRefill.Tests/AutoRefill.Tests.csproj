@@ -16,7 +16,7 @@
     <ProjectReference Include="..\..\src\AutoRefill\AutoRefill.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\Bloodborne.Formats.Tests\TestGame.cs" Link="TestGame.cs" />
+    <Compile Include="..\..\lib\bloodborne-formats\tests\Bloodborne.Formats.Tests\TestGame.cs" Link="TestGame.cs" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

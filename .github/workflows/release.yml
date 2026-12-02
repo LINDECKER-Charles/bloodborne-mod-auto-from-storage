@@ -12,6 +12,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Bloodborne.Formats is a git submodule (lib/bloodborne-formats).
+          submodules: true
 
       - uses: actions/setup-dotnet@v6
         with:
