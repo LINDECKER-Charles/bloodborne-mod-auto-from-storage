@@ -8,6 +8,7 @@ Your chosen consumables — Fire Paper, Beast Blood Pellets, Throwing Knives, Mo
 [*][b]Rest at a lamp, die, or travel to the Hunter's Dream[/b]: the game's own refill now covers your items. Confirmed in game.
 [*][b]19 consumables by default[/b], fully configurable.
 [*][b]Two downloads[/b]: the mod [b]ready to use[/b] for patch 1.09, or the [b]tool[/b] that builds it from [i]your own[/i] dump, with your own items, and checks that nothing else changed.
+[*][b]Or let [url=https://bloodborne-legendary-run.com/en/download]Bloodborne Legendary Run[/url] install it[/b]: the Windows app builds it from your own game, then updates, disables or uninstalls it in one click.
 [/list]
 
 [line]
@@ -32,11 +33,12 @@ With the tool, edit [b]config\auto-refill-items.json[/b] to choose your own, the
 
 [line]
 
-[size=4][b]Which file?[/b][/size]
+[size=4][b]Which way to install?[/b][/size]
 
 [list]
 [*][b]Ready to use (game 1.09)[/b]: the mod already built, with the default items. Bloodborne PS4 CUSA03173 at patch 1.09, on [b]bbport[/b] or [b]shadPS4[/b]. Nothing to run.
 [*][b]bb-auto-refill (Windows)[/b]: the tool. Choose your own items, play another patch, or keep another param mod. Needs your own dump of Bloodborne (CUSA03173, the folder holding [b]eboot.bin[/b] and [b]dvdroot_ps4[/b]) and Windows 10/11 x64; it is self-contained, no .NET install needed.
+[*][b]Bloodborne Legendary Run (Windows app)[/b]: no file to download. Its [b]Modding[/b] page downloads the tool from the latest GitHub release, builds the mod from your own dump with the default items and installs it; it then shows new versions, and updates, disables or uninstalls the mod in one click.
 [/list]
 
 [center][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/main/docs/images/install.png[/img][/center]
@@ -59,6 +61,16 @@ To uninstall: delete [b]mods\AutoRefillFromStorage[/b] (bbport), or those two fi
 [/list]
 
 Not found, or more than one? Drop the folder onto the script instead: your bbport folder (the one holding Bloodborne.exe), or the game folder shadPS4 runs (the one holding eboot.bin).
+
+[size=4][b]Installation — Bloodborne Legendary Run (Windows app)[/b][/size]
+
+[list=1]
+[*]Install [url=https://bloodborne-legendary-run.com/en/download]Bloodborne Legendary Run[/url] for Windows, sign in and open the [b]Modding[/b] page. It finds bbport (shown as "Bloodborne PC Port") and Bloodborne in shadPS4 by itself.
+[*]Close the game and bbport's launcher, then click [b]Install[/b] next to the target you play. The app downloads the tool and builds the mod from your own game: 1–2 min.
+[*]Launch the game. The page then shows [b]Enabled[/b], and offers [b]Update[/b] when a new version is out.
+[/list]
+
+The app uses the 19 default items: for your own list, use the tool. To uninstall, click [b]Uninstall[/b] on the same page. Use one way at a time: if you installed the mod by hand, remove it first. With [url=https://www.nexusmods.com/bloodborne/mods/858]Repair Tool[/url] as well, install this mod first; under bbport, launch the game once before installing Repair Tool, which builds on top of it.
 
 [size=4][b]Uninstall — tool[/b][/size]
 
@@ -90,8 +102,8 @@ Only local game files change; nothing is sent to the server and the executable i
 [b]Does it touch my save?[/b]
 No. The mod only changes a game data file; uninstalling it restores the original behaviour.
 
-[b]Ready to use or tool?[/b]
-The ready-made file is the game's own param archive, built from patch 1.09 with the default items: it fits most players. The tool builds the same file from your copy instead, which follows your exact game version, your item list, and another param mod you want to keep.
+[b]Ready to use, tool or app?[/b]
+The ready-made file is the game's own param archive, built from patch 1.09 with the default items: it fits most players. The tool builds the same file from your copy instead, which follows your exact game version, your item list, and another param mod you want to keep. Bloodborne Legendary Run's Windows app runs that tool for you, with the default items, and updates the mod when a new version is out.
 
 [b]Windows warns about an unknown publisher.[/b]
 The executable is not code-signed. It is built from the public source code by GitHub Actions, and it never connects to the internet.
@@ -118,7 +130,7 @@ Unofficial fan project, not affiliated with or endorsed by FromSoftware or Sony 
 
 Les consommables choisis (Papier de feu, Granulés de sang de monstre, Poignards à lancer…) se rechargent depuis le stockage comme les Fioles de sang et les Balles de vif-argent : à la lanterne, à la mort, en voyageant vers le Rêve du chasseur.
 
-Deux fichiers : le mod [b]prêt à l'emploi[/b] pour la version 1.09, avec les objets par défaut, ou l'[b]outil[/b] qui le construit depuis ta propre copie du jeu, avec tes objets.
+Deux fichiers : le mod [b]prêt à l'emploi[/b] pour la version 1.09, avec les objets par défaut, ou l'[b]outil[/b] qui le construit depuis ta propre copie du jeu, avec tes objets. Ou bien l'application Windows Bloodborne Legendary Run, qui l'installe pour toi.
 
 [b]Prêt à l'emploi[/b] : pour bbport, extraire l'archive dans le dossier mods de bbport (on obtient mods\AutoRefillFromStorage\dvdroot_ps4) ; pour shadPS4, copier le dossier dvdroot_ps4 et auto-refill-from-storage.manifest.json dans le dossier « -mods » voisin du dossier du jeu. Relancer le jeu. Pour le retirer : supprimer mods\AutoRefillFromStorage, ou ces deux fichiers du dossier « -mods ».
 
@@ -126,9 +138,11 @@ Deux fichiers : le mod [b]prêt à l'emploi[/b] pour la version 1.09, avec les o
 
 [b]Outil, désinstallation[/b] : double-cliquer uninstall-bbport.cmd ou uninstall-shadps4.cmd (ou y glisser le même dossier), puis relancer le jeu. Seuls les fichiers posés par l'outil sont retirés, et tes sauvegardes ne sont pas touchées.
 
+[b]Avec Bloodborne Legendary Run[/b] : l'[url=https://bloodborne-legendary-run.com/fr/download]application Windows[/url] installe le mod pour toi. Se connecter, ouvrir la page [b]Modding[/b], fermer le jeu et le lanceur de bbport, puis cliquer sur [b]Installer[/b] à côté de ta cible : elle télécharge l'outil depuis GitHub et construit le mod depuis ton propre jeu, avec les objets par défaut (1 à 2 min). La même page le met à jour, le désactive ou le désinstalle en un clic. Une seule façon à la fois : retirer d'abord une installation faite à la main.
+
 Documentation complète en français : [url=https://github.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/blob/main/docs/TECHNICAL.fr.md]fiche technique[/url] sur GitHub.
 
-[b]Du même auteur[/b] : [url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url], guide du jeu et suivi de ta chasse, succès après succès. Sur Windows, l'application lit ta partie sur PC (bbport ou shadPS4) et allume tes étoiles pendant que tu joues. Aussi sur le web et Android (bêta fermée) : [url=https://bloodborne-legendary-run.com/fr]bloodborne-legendary-run.com[/url].
+[b]Du même auteur[/b] : [url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url], guide du jeu et suivi de ta chasse, succès après succès. Sur Windows, l'application lit ta partie sur PC (bbport ou shadPS4) et allume tes étoiles pendant que tu joues ; sa page Modding installe et met à jour ce mod pour toi. Aussi sur le web et Android (bêta fermée) : [url=https://bloodborne-legendary-run.com/fr]bloodborne-legendary-run.com[/url].
 [/spoiler]
 
 [line]
@@ -138,5 +152,5 @@ Documentation complète en français : [url=https://github.com/LINDECKER-Charles
 [center][url=https://bloodborne-legendary-run.com/en/download][img]https://raw.githubusercontent.com/LINDECKER-Charles/bloodborne-mod-auto-from-storage/main/docs/images/legendary-run.png[/img][/url][/center]
 
 [list]
-[*][b][url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url][/b]: a guide to the game and a tracker for your hunt, where every achievement is a star to light, canvas after canvas. On Windows, the desktop app reads your playthrough on PC ([b]bbport[/b] or [b]shadPS4[/b]), lights your stars while you play and keeps the area's loot on screen. Also on the web and Android (closed beta): [url=https://bloodborne-legendary-run.com/en]bloodborne-legendary-run.com[/url].
+[*][b][url=https://www.nexusmods.com/bloodborne/mods/833]Bloodborne Legendary Run[/url][/b]: a guide to the game and a tracker for your hunt, where every achievement is a star to light, canvas after canvas. On Windows, the desktop app reads your playthrough on PC ([b]bbport[/b] or [b]shadPS4[/b]), lights your stars while you play and keeps the area's loot on screen. Its Modding page installs and updates this mod for you. Also on the web and Android (closed beta): [url=https://bloodborne-legendary-run.com/en]bloodborne-legendary-run.com[/url].
 [/list]

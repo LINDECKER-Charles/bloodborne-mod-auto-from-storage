@@ -52,7 +52,7 @@ listés dans [`config/README.txt`](config/README.txt).
 
 ## Installation
 
-<p align="center"><img src="docs/images/install.png" alt="Installation : copier le mod prêt à l'emploi dans le dossier mods de bbport ou dans le dossier -mods de shadPS4, ou extraire l'outil et double-cliquer son script d'installation ; puis relancer le jeu" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Installation : copier le mod prêt à l'emploi dans le dossier mods de bbport ou dans le dossier -mods de shadPS4, ou extraire l'outil et double-cliquer son script d'installation ; puis relancer le jeu. Ou l'installer depuis la page Modding de l'application Windows Bloodborne Legendary Run" width="100%"></p>
 
 **Prêt à l'emploi** — version 1.09, objets par défaut, rien à lancer. Le télécharger sur [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/856?tab=files), puis :
 
@@ -82,6 +82,20 @@ L'outil demande **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conse
 > Windows peut signaler un éditeur inconnu : l'exécutable n'est pas signé. Il est compilé depuis ce dépôt par GitHub
 > Actions et ne se connecte jamais à internet.
 
+**Avec Bloodborne Legendary Run** — rien à télécharger à la main : l'[application
+Windows](https://bloodborne-legendary-run.com/fr/download) lance l'outil pour toi, avec les objets par défaut.
+
+1. **Se connecter** et ouvrir **Modding**. L'application trouve seule bbport (affiché « Bloodborne PC Port ») et
+   Bloodborne dans shadPS4.
+2. **Fermer** le jeu et le lanceur de bbport, puis cliquer sur **Installer** à côté de ta cible. La construction
+   prend 1 à 2 min.
+3. **Lancer le jeu.** La même page signale les nouvelles versions (**Mettre à jour**), active, désactive et
+   désinstalle le mod.
+
+Une seule façon à la fois : si tu as installé le mod à la main, retire-le d'abord. Avec [Repair
+Tool](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon) aussi, installe d'abord ce mod ; sous
+bbport, lance le jeu une fois avant d'installer Repair Tool, qui se construit par-dessus.
+
 ## Désinstallation
 
 **Prêt à l'emploi** : supprimer `mods\AutoRefillFromStorage` (bbport), ou
@@ -99,6 +113,8 @@ L'outil demande **ton propre dump** de Bloodborne (CUSA03173, version 1.09 conse
 L'outil ne retire que ce qu'il a posé, et s'arrête sans rien supprimer si un fichier n'est pas le sien (remplacé
 depuis par un autre mod, par exemple). Tes sauvegardes ne sont pas touchées. Si shadPS4 et bbport partagent le même
 dossier de jeu, un mod posé pour shadPS4 est aussi actif dans bbport : le retirer avec `uninstall-shadps4.cmd`.
+
+**Avec Bloodborne Legendary Run** : cliquer sur **Désinstaller** dans sa page **Modding**, puis relancer le jeu.
 
 ## Bon à savoir
 

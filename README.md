@@ -48,7 +48,7 @@ Confirmed in game (bbport). Didn't work for you?
 
 ## Install
 
-<p align="center"><img src="docs/images/install.png" alt="Install: copy the ready-to-use mod into bbport's mods folder or into shadPS4's -mods folder, or extract the tool and double-click its install script; then restart the game" width="100%"></p>
+<p align="center"><img src="docs/images/install.png" alt="Install: copy the ready-to-use mod into bbport's mods folder or into shadPS4's -mods folder, or extract the tool and double-click its install script; then restart the game. Or install it from the Modding page of the Bloodborne Legendary Run Windows app" width="100%"></p>
 
 **Ready to use** — patch 1.09, default items, nothing to run. Download it from [Nexus Mods](https://www.nexusmods.com/bloodborne/mods/856?tab=files), then:
 
@@ -76,6 +76,18 @@ The tool needs **your own dump** of Bloodborne (CUSA03173, patch 1.09 recommende
 > Windows may warn about an unknown publisher: the executable is not code-signed. It is built from this repository by
 > GitHub Actions and never connects to the internet.
 
+**With Bloodborne Legendary Run** — nothing to download by hand: the [Windows
+app](https://bloodborne-legendary-run.com/en/download) runs the tool for you, with the default items.
+
+1. **Sign in** and open **Modding**. The app finds bbport (shown as "Bloodborne PC Port") and Bloodborne in
+   shadPS4 by itself.
+2. **Close** the game and bbport's launcher, then click **Install** next to your target. The build takes 1–2 min.
+3. **Launch the game.** The same page shows new versions (**Update**), and enables, disables or uninstalls the mod.
+
+Use one way at a time: if you installed the mod by hand, remove it first. With [Repair
+Tool](https://github.com/LINDECKER-Charles/bloodborne-mod-auto-repair-weapon) as well, install this mod first; under
+bbport, launch the game once before installing Repair Tool, which builds on top of it.
+
 ## Uninstall
 
 **Ready to use**: delete `mods\AutoRefillFromStorage` (bbport), or `dvdroot_ps4\param\gameparam\gameparam.parambnd.dcx`
@@ -92,6 +104,8 @@ scripts remove it too.
 The tool removes only what it created, and stops without deleting anything if a file is not its own (replaced by
 another mod since, for instance). Your saves are untouched. If shadPS4 and bbport share one game folder, a mod
 installed for shadPS4 is also active in bbport: remove it with `uninstall-shadps4.cmd`.
+
+**With Bloodborne Legendary Run**: click **Uninstall** on its **Modding** page, then restart the game.
 
 ## Good to know
 
