@@ -18,8 +18,7 @@ wiki page that shows it.
 | `dream-workshop.png` | https://www.bloodborne-wiki.com/2015/03/dream-refuge.html |
 | `grand-cathedral.png` | https://www.bloodborne-wiki.com/2018/03/distant-views.html |
 | `lamp.jpg` | https://www.bloodborne-wiki.com/2015/03/messengers.html |
-| `storage-icon.png` | https://www.bloodborne-wiki.com/2017/05/menu-icons.html |
-| `inventory-icon.png` | https://www.bloodborne-wiki.com/2017/05/menu-icons.html |
+| `bath-messengers.png` | https://www.bloodborne-wiki.com/2015/03/messengers.html |
 | `items/antidote.png` | https://www.bloodborne-wiki.com/2015/03/antidote.html |
 | `items/sedative.png` | https://www.bloodborne-wiki.com/2015/03/sedative.html |
 | `items/beast-blood-pellet.png` | https://www.bloodborne-wiki.com/2015/03/beast-blood-pellet.html |

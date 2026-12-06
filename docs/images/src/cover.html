@@ -5,70 +5,41 @@
 <title>Cover</title>
 <link rel="stylesheet" href="common.css">
 <style>
-  /* The Hunter's Dream workshop, where the storage is. */
-  .scene { background-image: url("captures/workshop.png"); background-position: center 42%; }
-  .shade {
-    background:
-      linear-gradient(180deg, rgba(12, 14, 15, 0.94) 0%, rgba(12, 14, 15, 0.6) 27%, rgba(12, 14, 15, 0) 46%),
-      linear-gradient(0deg, rgba(12, 14, 15, 0.9) 0%, rgba(12, 14, 15, 0) 30%),
-      radial-gradient(ellipse 900px 380px at 50% 62%, rgba(26, 11, 6, 0.55), transparent 70%);
+  /* The Bath Messengers of the Hunter's Dream holding up their wares, fading into the night. */
+  .scene { background: radial-gradient(ellipse 1100px 800px at 70% 50%, #1b2023, var(--night-deep) 75%); filter: none; }
+  .messengers {
+    position: absolute; right: 40px; top: 120px; width: 1320px; height: 743px;
+    background: url("captures/bath-messengers.png") center / cover no-repeat;
+    filter: saturate(0.75) sepia(0.1) brightness(0.95) contrast(1.05);
+    -webkit-mask-image: radial-gradient(ellipse 46% 50% at 55% 48%, #000 45%, transparent 98%);
+            mask-image: radial-gradient(ellipse 46% 50% at 55% 48%, #000 45%, transparent 98%);
   }
+  .shade { background: linear-gradient(90deg, rgba(12, 14, 15, 0.92) 0%, rgba(12, 14, 15, 0.6) 30%, rgba(12, 14, 15, 0) 48%); }
 
-  .head { position: absolute; left: 0; right: 0; top: 96px; display: flex; flex-direction: column; align-items: center; }
-  .head .title { margin-top: 14px; font-size: 124px; }
-  .head .divider { margin-top: 10px; }
+  .head { position: absolute; left: 150px; top: 300px; }
+  .head .title { margin-top: 18px; font-size: 128px; }
+  .head .divider { margin: 18px 0 0 40px; }
 
-  .end { position: absolute; top: 530px; width: 300px; display: flex; flex-direction: column; align-items: center; }
-  .end .slot { width: 236px; height: 236px; padding: 20px; }
-  .end.to .slot { border-color: rgba(255, 180, 92, 0.7); box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 0 70px rgba(217, 130, 43, 0.45), var(--shadow-deep); }
-  .end h2 { margin-top: 26px; font-family: var(--display); font-weight: 500; font-size: 34px; letter-spacing: 0.16em; text-transform: uppercase; text-shadow: 0 2px 16px #000; }
-  .from { left: 318px; }
-  .to { left: 1302px; }
-
-  .arrow { position: absolute; inset: 0; width: 1920px; height: 1080px; }
-  .carried { position: absolute; left: 0; right: 0; top: 720px; display: flex; justify-content: center; gap: 14px; }
+  .carried { position: absolute; left: 150px; top: 800px; display: flex; gap: 14px; }
   .carried .slot { width: 92px; height: 92px; padding: 4px; }
 </style>
 </head>
 <body>
   <div class="scene"></div>
+  <div class="messengers"></div>
   <div class="shade"></div>
   <div class="content">
     <header class="head">
       <div class="eyebrow">bbport &nbsp;&middot;&nbsp; shadPS4</div>
-      <h1 class="title">Auto-refill <em>from Storage</em></h1>
+      <h1 class="title">Auto-refill<br><em>from Storage</em></h1>
       <div class="divider"></div>
     </header>
-
-    <div class="end from">
-      <div class="slot"><img src="captures/storage-icon.png" alt=""></div>
-      <h2>Storage</h2>
-    </div>
-
-    <svg class="arrow" viewBox="0 0 1920 1080">
-      <defs>
-        <marker id="head" viewBox="0 0 20 20" refX="10" refY="10" markerWidth="4" markerHeight="4" orient="auto">
-          <path d="M0,0 L20,10 L0,20 L5,10 z" fill="#ffb45c"/>
-        </marker>
-        <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
-          <feGaussianBlur stdDeviation="8" result="b"/>
-          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-      <path d="M640,638 C820,528 1100,528 1272,638" fill="none" stroke="#d9822b" stroke-width="13"
-            stroke-linecap="round" marker-end="url(#head)" filter="url(#glow)"/>
-    </svg>
     <div class="carried">
+      <div class="slot"><img src="captures/items/molotov-cocktail.png" alt=""></div>
+      <div class="slot"><img src="captures/items/throwing-knife.png" alt=""></div>
       <div class="slot"><img src="captures/items/fire-paper.png" alt=""></div>
       <div class="slot"><img src="captures/items/beast-blood-pellet.png" alt=""></div>
-      <div class="slot"><img src="captures/items/throwing-knife.png" alt=""></div>
-      <div class="slot"><img src="captures/items/molotov-cocktail.png" alt=""></div>
       <div class="slot"><img src="captures/items/antidote.png" alt=""></div>
-    </div>
-
-    <div class="end to">
-      <div class="slot"><img src="captures/inventory-icon.png" alt=""></div>
-      <h2>Inventory</h2>
     </div>
   </div>
   <div class="grain"></div>
