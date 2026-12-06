@@ -82,12 +82,11 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 
 Ordre conseillé ; `cover.png` en image principale (vignette des listes, recadrée au centre) :
 
-1. `cover.png` — les Messagers du bain du Rêve, titre du mod et objets rechargés.
+1. `cover.png` — stockage du Rêve → inventaire, titre du mod.
 2. `banner.png` — titre et promesse.
 3. `how-it-works.png` — les trois moments de recharge.
 4. `items.png` — les 19 objets par défaut et leur maximum transportable.
-5. `install.png` — les trois façons d'installer : prêt à l'emploi, outil, application Bloodborne Legendary Run
-   (page Modding).
+5. `install.png` — les deux façons d'installer : prêt à l'emploi, outil.
 
 `legendary-run.png` n'entre pas dans la galerie : elle illustre la section *My other mods and projects*, en bas de
 `description.bbcode`, et mène à la page de téléchargement du site de Bloodborne Legendary Run

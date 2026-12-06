@@ -5,28 +5,41 @@
 <title>Banner</title>
 <link rel="stylesheet" href="common.css">
 <style>
-  /* The Hunter's Dream under the full moon, mirrored so the moon sits away from the title. */
-  .scene { background-image: url("captures/dream-moon.png"); transform: scaleX(-1); filter: saturate(0.5) sepia(0.12) brightness(0.62) contrast(1.08); }
-  .shade {
-    background:
-      linear-gradient(90deg, rgba(12, 14, 15, 0.95) 0%, rgba(12, 14, 15, 0.82) 34%, rgba(12, 14, 15, 0.2) 62%, rgba(12, 14, 15, 0) 80%),
-      linear-gradient(0deg, rgba(12, 14, 15, 0.8) 0%, rgba(12, 14, 15, 0) 30%),
-      radial-gradient(circle 260px at 1190px 520px, rgba(176, 209, 234, 0.12), transparent 100%);
+  /* The Bath Messengers of the Hunter's Dream holding up their wares, fading into the night. */
+  .scene { background: radial-gradient(ellipse 1100px 800px at 70% 50%, #1b2023, var(--night-deep) 75%); filter: none; }
+  .messengers {
+    position: absolute; right: 40px; top: 120px; width: 1320px; height: 743px;
+    background: url("captures/bath-messengers.png") center / cover no-repeat;
+    filter: saturate(0.75) sepia(0.1) brightness(0.95) contrast(1.05);
+    -webkit-mask-image: radial-gradient(ellipse 46% 50% at 55% 48%, #000 45%, transparent 98%);
+            mask-image: radial-gradient(ellipse 46% 50% at 55% 48%, #000 45%, transparent 98%);
   }
+  .shade { background: linear-gradient(90deg, rgba(12, 14, 15, 0.92) 0%, rgba(12, 14, 15, 0.6) 30%, rgba(12, 14, 15, 0) 48%); }
 
-  .copy { position: absolute; left: 150px; top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; }
-  .copy .title { margin-top: 18px; font-size: 140px; line-height: 1; }
-  .copy .divider { margin: 30px 0 0 -18px; width: 380px; }
+  .head { position: absolute; left: 150px; top: 300px; }
+  .head .title { margin-top: 18px; font-size: 128px; }
+  .head .divider { margin: 18px 0 0 40px; }
+
+  .carried { position: absolute; left: 150px; top: 800px; display: flex; gap: 14px; }
+  .carried .slot { width: 92px; height: 92px; padding: 4px; }
 </style>
 </head>
 <body>
   <div class="scene"></div>
+  <div class="messengers"></div>
   <div class="shade"></div>
   <div class="content">
-    <div class="copy">
+    <header class="head">
       <div class="eyebrow">bbport &nbsp;&middot;&nbsp; shadPS4</div>
       <h1 class="title">Auto-refill<br><em>from Storage</em></h1>
       <div class="divider"></div>
+    </header>
+    <div class="carried">
+      <div class="slot"><img src="captures/items/molotov-cocktail.png" alt=""></div>
+      <div class="slot"><img src="captures/items/throwing-knife.png" alt=""></div>
+      <div class="slot"><img src="captures/items/fire-paper.png" alt=""></div>
+      <div class="slot"><img src="captures/items/beast-blood-pellet.png" alt=""></div>
+      <div class="slot"><img src="captures/items/antidote.png" alt=""></div>
     </div>
   </div>
   <div class="grain"></div>
