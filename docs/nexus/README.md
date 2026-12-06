@@ -82,7 +82,7 @@ proposée par défaut est `1` : toujours saisir celle de `Directory.Build.props`
 
 Ordre conseillé ; `cover.png` en image principale (vignette des listes, recadrée au centre) :
 
-1. `cover.png` — stockage du Rêve → inventaire, titre du mod.
+1. `cover.png` — les Messagers du bain du Rêve, titre du mod et objets rechargés.
 2. `banner.png` — titre et promesse.
 3. `how-it-works.png` — les trois moments de recharge.
 4. `items.png` — les 19 objets par défaut et leur maximum transportable.
